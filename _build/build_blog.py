@@ -117,6 +117,8 @@ def article_page(a):
     faq_html = ('<h2 id="faq">Часті запитання</h2>' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for q, ans in a['faq'])) if a.get('faq') else ''
     srcs = a['sources'] if 'sources' in a else [SRC[k] for k in a['src']]
     src_html = ('<h2 id="sources">Офіційні та корисні джерела</h2><ul>' if srcs else '') + ''.join((f'<li>{e(l)}: <a href="{u}" target="_blank" rel="noopener noreferrer">{e(u)}</a></li>' if u else f'<li>{e(l)}</li>') for l, u in srcs) + ('</ul>' if srcs else '')
+    if a.get('checked'):
+        src_html += f'<p class="muted">Джерела перевірено: <time datetime="{a["checked"]}">{human(a["checked"])}</time>.</p>'
     cta_id, cta_text, cta_btn = (a['cta'] + (None,))[:3] if len(a['cta']) == 3 else (a['cta'][0], 'Відповімо на кілька запитань і покажемо кроки саме для вас.', a['cta'][1])
     cta = f'<aside class="cta-box"><b>Покрокова інструкція під вашу ситуацію</b><p>{e(cta_text)}</p><a class="btn primary" href="../../#/{cta_href(cta_id)}">{e(cta_btn)}</a></aside>'
     local_html = ''
