@@ -111,6 +111,8 @@ def cta_href(cid):
 LOCAL_ACT = {'yak-oplatyty-komunalku-online': 'pay', 'peredaty-pokaznyky-lichylnykiv': 'readings',
              'borh-za-komunalku': 'debt', 'yak-znayty-postachalnyka-komunalnyh-poslug': ''}
 
+SVC_LINKS = {}   # slug статті → [(назва послуги, адреса s/…/, «ціна · строк»)]
+
 def article_page(a):
     depth = 2
     url = f'{SITE}blog/{a["slug"]}/'
@@ -136,6 +138,9 @@ def article_page(a):
     elif a.get('related'):
         rel = [BY_SLUG[s] for s in a['related'] if s in BY_SLUG]
         int_html = '<h2 id="related">Читайте також</h2><ul class="related">' + ''.join(f'<li><a href="../{r["slug"]}/">{e(r["title"])}</a></li>' for r in rel) + '</ul>'
+    svc = SVC_LINKS.get(a['slug']) or []
+    if svc:   # посилання на сторінки послуг (заповнює build_pages.py, коли адреси послуг уже відомі)
+        int_html += '<h2 id="services">Державні послуги за темою</h2><ul class="related">' + ''.join(f'<li><a href="../../{u}">{e(t)}</a>' + (f'<small>{e(m)}</small>' if m else '') + '</li>' for t, u, m in svc) + '</ul>'
     hub = CAT_HUB.get(a['cat'])
     if hub:
         int_html += f'<p class="hub-links">Розділ гіду: <a href="../../c/{hub[0]}/">{e(hub[1])}: усі інструкції</a> · <a href="../">Усі статті блогу</a></p>'
@@ -205,8 +210,26 @@ chips.forEach(function(b){b.addEventListener('click',function(){cat=b.getAttribu
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     return page(1, 'Блог «Як?» — прості пояснення про важливе в Україні', 'Статті про комунальні послуги, ФОП, документи, нерухомість, авто та життєві ситуації. Покрокові пояснення простою мовою.', url, body, extra, 'website', 'blog')
 
+# Версії статичних файлів: styles.css?v=<хеш вмісту>. Воркер кешує такі адреси в браузері на рік,
+# а після зміни файлу змінюється й адреса, тож відвідувачі одразу отримують нову версію.
+import re as _re, hashlib as _hl
+_ASSET_RX = _re.compile(r'((?:src|href)=")((?:\.\./)*)(styles\.css|app\.js|data\.js|guide-meta\.js|blog-meta\.js|journey\.js|lib/icons\.js|local/widget\.js)(?:\?v=[0-9a-f]+)?"')
+_AV = {}
+def asset_version(name):
+    if name not in _AV:
+        with open(os.path.join(ROOT, name), 'rb') as fh: _AV[name] = _hl.sha1(fh.read()).hexdigest()[:10]
+    return _AV[name]
+def version_assets(html_text):
+    return _ASSET_RX.sub(lambda m: f'{m.group(1)}{m.group(2)}{m.group(3)}?v={asset_version(m.group(3))}"', html_text)
+
 def write(path, text):
     p = os.path.join(ROOT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
+    if path.endswith('.html'): text = version_assets(text)
+    if path.endswith('.js'): _AV.pop(path, None)   # файл перезаписується — версію перерахуємо з нового вмісту
+    try:   # не перезаписуємо незмінені файли: на Windows кожен запис ще й перевіряє антивірус
+        with open(p, encoding='utf-8', newline='') as fh:
+            if fh.read() == text: return
+    except OSError: pass
     import time
     for attempt in range(6):   # на Windows файл може бути коротко зайнятий (сервер перегляду, антивірус)
         try:
@@ -241,3 +264,8 @@ _nf = page(0, 'Сторінку не знайдено — Як?', 'Такої с
 _nf = _nf.replace(f'<link rel="canonical" href="{SITE}">' + chr(10), '').replace('<head>' + chr(10) + GTM_HEAD, '<head>' + chr(10) + GTM_HEAD + chr(10) + f'<base href="{urlparse(SITE).path}">' + chr(10) + '<meta name="robots" content="noindex">', 1)
 write('404.html', _nf)
 print(len(ARTICLES), 'articles,', len(urls), 'urls')
+
+# Головна index.html написана вручну: оновлюємо в ній версії статичних файлів
+_idx = os.path.join(ROOT, 'index.html')
+with open(_idx, encoding='utf-8', newline='') as _fh: _src = _fh.read()
+write('index.html', _src)

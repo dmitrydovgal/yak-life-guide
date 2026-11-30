@@ -317,6 +317,13 @@ def event_page(ev):
     ld = [bc_ld([('Головна', SITE), ('Життєві події', SITE + 'e/'), (ev['title'], url)])]
     return page(2, next(ev['title'] + x for x in (': державні послуги, документи та інструкції', ': державні послуги та документи', ': державні послуги') if len(ev['title'] + x) <= 72 or x == ': державні послуги'), cut(ev['desc'] + (' Державні послуги, документи та покрокові інструкції.' if len(ev['desc']) < 90 else ''), 155), url, body, ld_script(ld), 'website', 'events')
 
+# Статті блогу: блок «Державні послуги за темою» (добірка — blog_services.py)
+import build_blog, blog_services, html
+for _slug, _ids in blog_services.SERVICES.items():
+    build_blog.SVC_LINKS[_slug] = [(svc_title[i], svc_url[i], html.unescape(re.sub(r'</?small>', '', _svc_small(i)))) for i in _ids if i in svc_url]
+for _a in ARTICLES:
+    if build_blog.SVC_LINKS.get(_a['slug']): write(f'blog/{_a["slug"]}/index.html', build_blog.article_page(_a))
+
 for ev in EVENTS:
     write(f'e/{ev["id"]}/index.html', event_page(ev)); URLS.append(f'{SITE}e/{ev["id"]}/')
 
@@ -514,7 +521,7 @@ import hashlib, datetime
 _PD_PATH = os.path.join(os.path.dirname(__file__), 'page_dates.json')
 _pd = json.load(open(_PD_PATH, encoding='utf-8')) if os.path.exists(_PD_PATH) else {}
 _today = datetime.date.today().isoformat()
-_VOLATILE = re.compile(r'(?:Сторінку сформовано|Оновлено:?)\s[^<]*')
+_VOLATILE = re.compile(r'(?:Сторінку сформовано|Оновлено:?)\s[^<]*|\?v=[0-9a-f]+')   # дати й версії статики не є зміною вмісту
 def _page_lastmod(u):
     try: txt = open(os.path.join(ROOT, u[len(SITE):] + 'index.html'), encoding='utf-8').read()
     except OSError: return _today

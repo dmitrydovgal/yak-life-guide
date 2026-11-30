@@ -24,6 +24,23 @@ export default {
       const loc = res.headers.get('Location');
       if (loc) return redirect(new URL(loc, url).toString());
     }
+    const cc = cacheControl(url);
+    if (cc && (res.status === 200 || res.status === 304)) {
+      const out = new Response(res.body, res);
+      out.headers.set('Cache-Control', cc);
+      return out;
+    }
     return res;
   },
 };
+
+// Кешування в браузері. HTML лишається як є (max-age=0, must-revalidate), щоб оновлення сторінок бачили одразу.
+// CSS/JS з ?v=<хеш> (версію ставить збірка) — на рік: нова версія файлу має нову адресу.
+export function cacheControl(url) {
+  const ext = (url.pathname.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase();
+  if (!ext || ext === 'html') return null;
+  if ((ext === 'css' || ext === 'js') && url.searchParams.has('v')) return 'public, max-age=31536000, immutable';
+  if (['png', 'jpg', 'jpeg', 'webp', 'svg', 'ico', 'woff2', 'webmanifest'].includes(ext)) return 'public, max-age=604800';
+  if (['css', 'js', 'json'].includes(ext)) return 'public, max-age=3600';
+  return null;   // sitemap.xml, robots.txt тощо — без змін
+}
