@@ -20,6 +20,9 @@ GTM_BODY = ('<!-- Google Tag Manager (noscript) -->\n'
             f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"\n'
             'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
             '<!-- End Google Tag Manager (noscript) -->')
+# Google AdSense: фрагмент коду для підтвердження власності сайту (без рекламних блоків). Головна index.html містить той самий код вручну.
+ADSENSE_HEAD = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3069632017752701"\n'
+                '     crossorigin="anonymous"></script>')
 BY_SLUG = {a['slug']: a for a in ARTICLES}
 MONTHS = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня']
 def human(d):
@@ -38,6 +41,7 @@ def page(depth, title, desc, canonical, body, extra_head='', og_type='website', 
 <html lang="uk">
 <head>
 {GTM_HEAD}
+{ADSENSE_HEAD}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
