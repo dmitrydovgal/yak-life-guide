@@ -852,6 +852,48 @@
     app.innerHTML = `<div class="container narrow-m">${empty('Сторінку не знайдено', 'Можливо, посилання застаріло. Поверніться на головну або скористайтеся пошуком.', `<a class="btn primary" href="#/">На головну</a>`)}</div>`;
   }
 
+  /* ---------- Статичні адреси замість #/… ----------
+     Пошукові системи ігнорують усе після «#», тому посилання на розділи, інструкції та події
+     ведуть на окремі статичні сторінки (/c/…/, /i/…/, /e/…/). Хеш лишається лише для інтерактивних кроків. */
+  const STATIC_TOP = { topics: 'i/', events: 'e/', popular: 'popular/', about: 'about/' };
+  function staticHref(h) {
+    const m = /^#\/([a-z]+)(?:\/([^/]+))?\/?$/.exec(h || ''); if (!m) return null;
+    const [, p, id] = m;
+    if (!id) return STATIC_TOP[p] || null;
+    let d; try { d = decodeURIComponent(id); } catch { return null; }
+    if (p === 'c' && catById(d)) return `c/${d}/`;
+    if (p === 'i' && INS[d]) return `i/${d}/`;
+    if (p === 'e' && evById(d)) return `e/${d}/`;
+    return null;
+  }
+  let svcMapLoading = null;
+  function fixLinks(root) {
+    let needMap = false;
+    root.querySelectorAll('a[href^="#/"]').forEach(a => {
+      const h = a.getAttribute('href'); let s = staticHref(h);
+      const ms = !s && /^#\/s\/(\d+)(?:\/[^/]*)?$/.exec(h);
+      if (ms) { if (svcMap) s = svcMap[ms[1]] || null; else needMap = true; }
+      if (s) a.setAttribute('href', s);
+    });
+    // Послуги (/s/…/) мають довгі адреси: мапу id → адреса підвантажуємо лише коли на екрані є посилання на послуги
+    if (needMap && !svcMapLoading) svcMapLoading = fetch('s/map.json').then(r => r.ok ? r.json() : {}).then(m => { svcMap = svcMap || m; fixLinks(app); }).catch(() => {});
+  }
+  new MutationObserver(() => fixLinks(app)).observe(app, { childList: true, subtree: true });
+
+  const BRAND = 'Як? — Просто про важливе в Україні';
+  function routeTitle(p, a) {
+    const t = x => x ? `${x} — Як?` : BRAND;
+    if (!p) return BRAND;
+    const fixed = { topics: 'Усі теми', popular: 'Популярні питання', about: 'Про проєкт', saved: 'Збережене', events: 'Життєві події', k: 'Оплата комунальних послуг' };
+    if (fixed[p]) return t(fixed[p]);
+    if (p === 'search') return t(a ? `Пошук: ${a}` : 'Пошук');
+    if (p === 'c') return t(catById(a)?.title);
+    if (p === 'i') return t(INS[a]?.title);
+    if (p === 'e') return t(evById(a)?.title);
+    if (p === 's') return t(typeof GUIDE_SERVICES !== 'undefined' ? GUIDE_SERVICES[a]?.n : 'Державна послуга');
+    return t('Сторінку не знайдено');
+  }
+
   /* ---------- Роутер ---------- */
   let routeTok = 0;
   function route() {
@@ -860,7 +902,7 @@
     const [p, a, b] = parts;
     $('#header').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
     const navKey = ['e', 's'].includes(p) ? 'events' : (p || '');
-    $$('.nav a').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#/' + navKey));
+    $$('.nav a').forEach(l => l.classList.toggle('active', l.getAttribute('href') === (STATIC_TOP[navKey] || '#/' + navKey)));
     if (!p) pageHome();
     else if (p === 'topics') pageTopics();
     else if (p === 'popular') pagePopular();
@@ -874,7 +916,7 @@
     else if (p === 'e') pageEvent(a, b);
     else if (p === 's') pageService(a, b, parts[3]);
     else page404();
-    document.title = (p ? '' : '') + 'Як? — Просто про важливе в Україні';
+    document.title = routeTitle(p, a);
     lucide.createIcons(); refreshSaveUI();
     window.scrollTo(0, 0);
   }

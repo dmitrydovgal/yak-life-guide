@@ -161,3 +161,9 @@ def check(doc_ids):
         for k in ('term', 'plain', 'where'): assert t.get(k), f'{t["slug"]}: немає {k}'
         for d in t['docs']: assert d in doc_ids, f'{t["slug"]}: невідомий документ {d}'
         if t.get('src'): assert t['src'][1].startswith('https://zakon.rada.gov.ua/laws/show/'), t['slug']
+
+
+# Розширені пояснення для термінів (seo_texts.TERM_MORE): блок «Що варто знати» на сторінці терміна
+from seo_texts import TERM_MORE as _MORE
+for _t in TERMS:
+    if _t['slug'] in _MORE: _t.setdefault('more', _MORE[_t['slug']])

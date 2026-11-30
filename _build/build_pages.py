@@ -95,14 +95,112 @@ for _ev in EVENTS:
 def related_of(sid):
     return [(svc_title[x], '../../' + svc_url[x]) for x in _sector_of.get(sid, []) if x != sid and x in svc_url]
 
-def _svc_desc(sid):
-    z = REG[sid]; n = svc_title[sid]
-    full = ' '.join(lst(z.get('short_description_plain')) or [n])
-    return cut(re.sub(r'\s+', ' ', z.get('short_description_plain') or full), 155)
-def _svc_base_title(sid): return cut(svc_title[sid], 72) + ' — документи, строки, вартість'
+# ---------- Title і description сторінок послуг ----------
+# Повна назва лишається в H1; у <title> — стисла (до ~60 символів), щоб Google не обрізав суть.
+_TITLE_RULES = [
+    (r'\s*\.$', ''),
+    (r'на право провадження господарської діяльності (?:з|зі|із) ', 'на '),
+    (r'на провадження господарської діяльності (?:з|зі|із) ', 'на '),
+    (r'на право провадження господарської діяльності', ''),
+    (r'провадження господарської діяльності (?:з|зі|із) ', ''),
+    (r'господарської діяльності (?:з|зі|із) ', ''),
+    (r'паспорта громадянина України для виїзду за кордон', 'закордонного паспорта'),
+    (r'паспорт громадянина України для виїзду за кордон', 'закордонний паспорт'),
+    (r'^Оформлення і видача ', 'Оформлення '),
+    (r'^(?:Надання|Видача) довідки', 'Довідка'),
+    (r'^Державна реєстрація ', 'Реєстрація '),
+    (r'\s+', ' '),
+]
+_CUT_AT = [', ', ' - ', ' – ', ' — ', ' у разі ', ' в разі ', ' для ', ' щодо ', ' з метою ', ' які ', ' яка ', ' який ', ' в результаті ', ' у межах ', ' (']
+
+def _squeeze(n):
+    t = n.strip()
+    for rx, rep in _TITLE_RULES: t = re.sub(rx, rep, t).strip()
+    if len(t) > 60: t = re.sub(r' з безконтактним електронним носієм', '', t)
+    if len(t) > 60: t = re.sub(r'\s*\([^)]*\)', '', t).strip()
+    return t[:1].upper() + t[1:]
+
+def _src_name(sid):
+    """Повна назва без обрізання: ключова назва з реєстру або офіційна назва."""
+    z = REG[sid]; kw = re.sub(r'\s+', ' ', z.get('keyword') or '').strip()
+    return kw if kw and len(kw) <= 110 else re.sub(r'\s+', ' ', z['name']).strip()
+
+def _short_name(n, lim=66):
+    """Скорочення по смисловій межі фрази (кома, «для», «щодо», «або»…); «…» лише якщо межі немає."""
+    t = _squeeze(n)
+    if len(t) <= lim: return t
+    best = max((t.rfind(m, 0, lim + 1) for m in _CUT_AT), default=-1)
+    if best >= 30: return t[:best].rstrip(' ,;:')
+    c = cut(t, lim - 4)
+    if not c.endswith('…'): return c
+    c = re.sub(r'(?:\s+(?:та|і|й|або|чи|з|зі|із|на|до|у|в|про|щодо|для|від|за|по))+$', '', c[:-1].rstrip(' ,;:-–—/'))
+    return c + '…'
+
+_SUFFIXES = [' — документи, строки, вартість', ' — документи і строки', ' — як отримати', '']
+def _with_suffix(short):
+    return next(short + x for x in _SUFFIXES if len(short + x) <= 72 or not x)
+
+_jcache = {}
+def _journey(sid):
+    if sid not in _jcache: _jcache[sid] = journey.build(sid, REG[sid], related_of(sid), svc_url)
+    return _jcache[sid]
+
+_BOILER = re.compile(r'^(?:Відповідно до|Згідно з|На підставі|Згідно із)', re.I)
+def _first_sentences(text, lim):
+    text = re.sub(r'\s+', ' ', str(text or '')).strip()
+    acc = ''
+    for s_ in re.split(r'(?<=[.!?])\s+(?=[А-ЯЇІЄҐA-Z0-9«"])', text):
+        if len(acc) + len(s_) + 1 > lim: break
+        acc = (acc + ' ' + s_).strip()
+    return acc if acc.endswith(('.', '!', '?')) else ''
+
+def _svc_facts(j):
+    v = j['variants'][0] if j['variants'] else {}
+    cost, dur = str(v.get('cost') or ''), str(v.get('time') or '')
+    bits = []
+    if cost == 'Безоплатно': bits.append('безоплатно')
+    elif re.fullmatch(r'[\d\s,.]+ грн', cost): bits.append('вартість — ' + cost)
+    elif cost: bits.append('платна послуга')
+    if dur and len(dur) <= 25: bits.append('строк — ' + dur[:1].lower() + dur[1:])
+    if any(c['id'] == 'online' or c.get('label') == 'Онлайн' for c in j['channels']): bits.append('можна подати онлайн')
+    if not bits: return ''
+    f = ', '.join(bits) + '.'
+    return f[:1].upper() + f[1:]
+
+_SVC_TAIL = 'Документи, куди звернутися й підстави для відмови.'
+def _svc_desc(sid, short, named=False):
+    z = REG[sid]; j = _journey(sid)
+    lead = ''
+    if not named:
+        if j.get('ed'): lead = _first_sentences(j['ed']['intro'], 125)
+        if not lead:
+            d = _first_sentences(z.get('short_description_plain'), 125)
+            if d and not _BOILER.match(d) and d.lower().rstrip('.') != svc_title[sid].lower(): lead = d
+    if not lead:
+        nm = _short_name(_src_name(sid), 95).rstrip('…')
+        lead = f'{nm}: хто може звернутися та як подати заяву.'
+    out = lead
+    for part in (_svc_facts(j), _SVC_TAIL):
+        if part and len(out) + 1 + len(part) <= 160: out += ' ' + part
+    return out
+
 import collections as _c
-_tc = _c.Counter(_svc_base_title(s) for s in svc_title)
-_dc = _c.Counter(_svc_desc(s) for s in svc_title)
+_short = {s: _short_name(_src_name(s)) for s in svc_title}
+for _k, _grp in [(k, [s for s in svc_title if _short[s] == k]) for k, n in _c.Counter(_short.values()).items() if n > 1]:
+    for s in _grp: _short[s] = _short_name(_src_name(s), 80) if len(_squeeze(_src_name(s))) > 66 else _short[s]
+_dupe = {k for k, n in _c.Counter(_short.values()).items() if n > 1}
+SVC_TITLE = {s: _with_suffix(_short[s]) if _short[s] not in _dupe else f'{cut(_short[s], 60)} (№ {s})' for s in svc_title}
+# Якщо назву довелося обрізати «…», віддаємо суфікс під довшу частину назви — так у title більше змісту
+_long = {s: _short_name(_src_name(s), 72) for s in svc_title if _short[s] not in _dupe and _short[s].endswith('…')}
+_taken = _c.Counter(list(SVC_TITLE.values()) + list(_long.values()))
+for s, t in _long.items():
+    if _taken[t] == 1 and len(t) <= 72: SVC_TITLE[s] = t
+_d1 = {s: _svc_desc(s, _short[s]) for s in svc_title}
+_ddup = {k for k, n in _c.Counter(_d1.values()).items() if n > 1}
+SVC_DESC = {s: (_svc_desc(s, '', True) if _d1[s] in _ddup else _d1[s]) for s in svc_title}
+_ddup2 = {k for k, n in _c.Counter(SVC_DESC.values()).items() if n > 1}
+SVC_DESC = {s: (f'№ {s}. ' + (v if len(v) <= 151 else v.replace(' ' + _SVC_TAIL, '')) if v in _ddup2 else v) for s, v in SVC_DESC.items()}
+SVC_DESC = {s: (v.replace(': хто може звернутися та як подати заяву.', ': як подати заяву.') if len(v) > 160 else v) for s, v in SVC_DESC.items()}
 
 def service_page(sid):
     z = REG[sid]; n = svc_title[sid]; url = SITE + svc_url[sid]; ev = next(x for x in EVENTS if x['id'] == svc_event[sid])
@@ -148,7 +246,7 @@ def service_page(sid):
 {FOOT}
 <p class="source">Джерело даних: <a href="https://guide.diia.gov.ua/" target="_blank" rel="noopener noreferrer">Гід з державних послуг</a> (відкритий реєстр, ліцензія CC BY 4.0), текст скорочено. Сторінку сформовано {human(DATE)}.</p>
 </article>'''
-    j = journey.build(sid, z, related_of(sid), svc_url)
+    j = _journey(sid)
     JOURNEYS[sid] = j
     d = re.sub(r'\s+', ' ', str(z.get('short_description_plain') or '')).strip()
     lead_html = ''
@@ -177,11 +275,7 @@ def service_page(sid):
           {'@context': 'https://schema.org', '@type': 'GovernmentService', 'name': n, 'description': cut(desc_full, 300), 'serviceType': ev['title'],
            'areaServed': {'@type': 'Country', 'name': 'Україна'}, 'inLanguage': 'uk', 'url': url,
            **({'provider': {'@type': 'GovernmentOrganization', 'name': owner}} if owner else {})}]
-    title = _svc_base_title(sid)
-    if _tc[title] > 1: title = cut(n, 58) + f' (№ {sid}) — документи, строки'
-    sdesc = _svc_desc(sid)
-    if _dc[sdesc] > 1: sdesc = f'№ {sid}. ' + cut(n, 55) + ': ' + cut(re.sub(r'\s+', ' ', z.get('short_description_plain') or full), 90)
-    return page(2, title, sdesc, url, body, ld_script(ld), 'article', 'events')
+    return page(2, SVC_TITLE[sid], SVC_DESC[sid], url, body, ld_script(ld), 'article', 'events')
 
 import sections   # розділи «Документи» і «Глосарій» (дані: docs_db.py, glossary.py)
 sections.init(page=page, write=write, e=e, SITE=SITE, crumbs=crumbs, bc_ld=bc_ld, ld_script=ld_script, cut=cut,
@@ -197,24 +291,31 @@ write('s/map.json', json.dumps({k: v for k, v in svc_url.items()}, ensure_ascii=
 print('journeys:', len(JOURNEYS), '| with questions:', sum(1 for j in JOURNEYS.values() if j['questions']), '| need editorial review:', sum(1 for j in JOURNEYS.values() if j['review']))
 
 # ---------- Події ----------
+import seo_texts
+def _svc_small(sid):
+    """Коротко під назвою послуги в добірці: вартість і строк."""
+    v = (_journey(sid)['variants'] or [{}])[0]
+    bits = [x for x in (str(v.get('cost') or ''), str(v.get('time') or '')) if x and len(x) <= 30]
+    return f'<small>{e(" · ".join(bits))}</small>' if bits else ''
 def event_page(ev):
     url = f'{SITE}e/{ev["id"]}/'
     secs = SECTORS[ev['id']]; total = sum(len(s[1]) for s in secs)
     parts = []
     for name, ids in secs:
-        parts.append(f'<h2>{e(name)}</h2><ul class="related">' + ''.join(f'<li><a href="../../{svc_url[i]}">{e(svc_title[i])}</a></li>' for i in ids if i in svc_url) + '</ul>')
+        parts.append(f'<h2>{e(name)}</h2><ul class="related">' + ''.join(f'<li><a href="../../{svc_url[i]}">{e(svc_title[i])}</a>{_svc_small(i)}</li>' for i in ids if i in svc_url) + '</ul>')
     body = f'''<article class="container post">
 {crumbs([('Головна', ''), ('Життєві події', 'e/'), (ev['title'], '')], '../../')}
 <p class="post-cat">{'Для бізнесу' if ev['aud'] == 'b' else 'Для громадян'}</p>
 <h1>{e(ev["title"])}: державні послуги</h1>
 <p class="post-lead">{e(ev["desc"])} У добірці {total} послуг з відкритого реєстру «Гід з державних послуг».</p>
+{''.join(f'<p>{e(x)}</p>' for x in seo_texts.EVENT_INTRO.get(ev['id'], []))}
 {cta('../../#/e/' + ev['id'], 'Не знаєте, що саме потрібно?', 'Оберіть тему та послугу, а далі отримайте персональну покрокову інструкцію.', 'Підібрати послугу в гіді')}
 {''.join(parts)}
 {FOOT}
 <p class="source">Джерело даних: <a href="https://guide.diia.gov.ua/" target="_blank" rel="noopener noreferrer">Гід з державних послуг</a> (CC BY 4.0).</p>
 </article>'''
     ld = [bc_ld([('Головна', SITE), ('Життєві події', SITE + 'e/'), (ev['title'], url)])]
-    return page(2, f'{ev["title"]}: державні послуги, документи та інструкції', cut(ev['desc'] + (' Державні послуги, документи та покрокові інструкції.' if len(ev['desc']) < 90 else ''), 155), url, body, ld_script(ld), 'website', 'events')
+    return page(2, next(ev['title'] + x for x in (': державні послуги, документи та інструкції', ': державні послуги та документи', ': державні послуги') if len(ev['title'] + x) <= 72 or x == ': державні послуги'), cut(ev['desc'] + (' Державні послуги, документи та покрокові інструкції.' if len(ev['desc']) < 90 else ''), 155), url, body, ld_script(ld), 'website', 'events')
 
 for ev in EVENTS:
     write(f'e/{ev["id"]}/index.html', event_page(ev)); URLS.append(f'{SITE}e/{ev["id"]}/')
@@ -298,6 +399,8 @@ for cid, c in CATS.items():
     items = [k for k, v in INS.items() if cid in v.get('cats', [v['cat']])]
     body = f'''<div class="container post">{crumbs([('Головна', ''), (c['title'], '')], '../../')}
 <h1>{e(c["title"])}: покрокові інструкції</h1><p class="post-lead">{e(c["desc"])}</p>
+{''.join(f'<p>{e(x)}</p>' for x in seo_texts.CAT_INTRO.get(cid, []))}
+<h2>Інструкції в розділі</h2>
 <ul class="related">{''.join(f'<li><a href="../../i/{k}/">{e(INS[k]["title"])}</a><small>{e(INS[k]["time"])}</small></li>' for k in items)}</ul>
 {blog_block(cid, '../../')}
 {cta('../../#/c/' + cid, 'Пошук у розділі', 'Відкрийте гід, щоб шукати інструкції та отримувати персональні кроки.', 'Відкрити розділ у гіді')}
@@ -313,6 +416,40 @@ def topics_hub():
 {cta('../#/topics', 'Пошук по всіх темах', 'Відкрийте гід, щоб шукати інструкції та отримувати персональні кроки.', 'Відкрити гід')}</div>'''
     return page(1, 'Усі теми: покрокові інструкції для життєвих ситуацій — Як?', 'Інструкції про комунальні послуги, ФОП, нерухомість, документи, авто та здоров’я. Прості пояснення й посилання на офіційні сервіси.', url, body, ld_script([bc_ld([('Головна', SITE), ('Усі теми', url)])]), 'website', 'topics')
 write('i/index.html', topics_hub()); URLS.append(SITE + 'i/')
+
+
+# ---------- Популярні питання ----------
+def _popular_q():
+    """POPULAR_Q з data.js (одне джерело для гіда й статичної сторінки)."""
+    src = open(os.path.join(ROOT, 'data.js'), encoding='utf-8').read()
+    m = re.search(r'const POPULAR_Q = \[(.*?)\];', src, re.S)
+    return re.findall(r"\['([^']+)', '([^']+)'\]", m.group(1)) if m else []
+
+def popular_page():
+    url = SITE + 'popular/'
+    pq = [(q, i) for q, i in _popular_q() if i in INS]
+    top = [i for i in X['POPULAR'] if i in INS]
+    general = [('Чи це офіційний сервіс?', 'Ні. «Як?» — незалежний інформаційний гід. Ми пояснюємо, як діяти, й ведемо на офіційні сервіси.'),
+               ('Чи потрібно реєструватися?', 'Ні. Збережені плани й інструкції зберігаються лише на вашому пристрої, у цьому браузері.'),
+               ('Чи можна покладатися на інструкції?', 'Ми складаємо інструкції за офіційними джерелами, але правила іноді змінюються. Перед зверненням перевірте умови на офіційному сайті — посилання є на кожній сторінці.')]
+    qa = [(q, INS[i]['summary'], i) for q, i in pq]
+    body = f'''<article class="container post">
+{crumbs([('Головна', ''), ('Популярні питання', '')], '../')}
+<h1>Популярні питання: з чим люди звертаються найчастіше</h1>
+<p class="post-lead">Короткі відповіді на найчастіші життєві питання в Україні — від оплати комуналки до заміни паспорта й відкриття ФОП. Під кожною відповіддю — посилання на докладну покрокову інструкцію з документами, строками й офіційними сервісами.</p>
+<h2>Найчастіші запитання</h2>
+{''.join(f'<h3><a href="../i/{i}/">{e(q)}</a></h3><p>{e(a)}</p>' for q, a, i in qa)}
+<h2>Найпопулярніші інструкції</h2>
+<ul class="related">{''.join(f'<li><a href="../i/{i}/">{e(INS[i]["title"])}</a><small>{e(INS[i]["time"])}</small></li>' for i in top)}</ul>
+<h2>Загальні запитання про «Як?»</h2>
+{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in general)}
+<p>Не знайшли свого питання? Перегляньте <a href="../i/">усі теми</a>, <a href="../e/">життєві події</a> або <a href="../glossary/">глосарій</a>.</p>
+{FOOT}
+</article>'''
+    ld = [bc_ld([('Головна', SITE), ('Популярні питання', url)]),
+          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a, _ in qa] + [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in general]}]
+    return page(1, 'Популярні питання: комуналка, ФОП, паспорт, авто — Як?', 'Відповіді на найчастіші питання: як оплатити комуналку, відкрити ФОП, замінити паспорт, переоформити авто й обрати сімейного лікаря.', url, body, ld_script(ld), 'website', 'popular')
+write('popular/index.html', popular_page()); URLS.append(SITE + 'popular/')
 
 
 # ---------- Про проєкт ----------
@@ -370,5 +507,24 @@ _nl = local_section.build()
 print(f'local services: {_nl}')
 print(f'documents: {_nd} pages; glossary: {_nt} terms')
 seen = []; [seen.append(u) for u in URLS if u not in seen]
-write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc>{_lm(u)}</url>\n' for u in seen) + '</urlset>\n')
+
+# lastmod для кожної адреси: дата останньої зміни вмісту сторінки (хеш без рядків «Оновлено/сформовано»).
+# Історія зберігається в page_dates.json, тож повторна збірка без змін не «оновлює» всі сторінки.
+import hashlib, datetime
+_PD_PATH = os.path.join(os.path.dirname(__file__), 'page_dates.json')
+_pd = json.load(open(_PD_PATH, encoding='utf-8')) if os.path.exists(_PD_PATH) else {}
+_today = datetime.date.today().isoformat()
+_VOLATILE = re.compile(r'(?:Сторінку сформовано|Оновлено:?)\s[^<]*')
+def _page_lastmod(u):
+    try: txt = open(os.path.join(ROOT, u[len(SITE):] + 'index.html'), encoding='utf-8').read()
+    except OSError: return _today
+    h = hashlib.sha1(_VOLATILE.sub('', txt).encode('utf-8')).hexdigest()[:16]
+    if u not in _pd or _pd[u][0] != h: _pd[u] = [h, _today]
+    return _pd[u][1]
+def _lastmod(u):
+    lm = _page_lastmod(u)
+    return _lm(u) or f'<lastmod>{lm}</lastmod>'   # для статей блогу — дата редакційного оновлення статті
+_sm = ''.join(f'<url><loc>{u}</loc>{_lastmod(u)}</url>\n' for u in seen)
+with open(_PD_PATH, 'w', encoding='utf-8', newline='\n') as _fh: json.dump(dict(sorted(_pd.items())), _fh, ensure_ascii=False, indent=0)
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _sm + '</urlset>\n')
 print(len(seen), 'urls;', len(svc_url), 'services;', len(INS), 'instructions;', len(EVENTS), 'events')

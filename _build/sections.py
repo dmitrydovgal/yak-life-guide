@@ -124,7 +124,10 @@ def doc_page(i):
 <p class="mt"><a href="{r}documents/">← Усі документи</a></p>
 {_c('FOOT')}
 </article>'''
-    title = _c('cut')(d['title'], 70) + (' — бланк і пояснення' if d['kind'] == 'blank' else ' — чи потрібно заповнювати') + ' | Як?'
+    # до ~72 символів: повна назва бланка важливіша за суфікс, тому суфікс скорочуємо або прибираємо
+    _sfx = [' — бланк і пояснення', ' — бланк'] if d['kind'] == 'blank' else [' — чи потрібно заповнювати', ' — пояснення']
+    _nm = d['title'] if len(d['title']) <= 72 else _c('cut')(d['title'], 66)
+    title = next((_nm + x for x in _sfx if len(_nm + x) <= 72), _nm)
     desc = _c('cut')(d['plain'] + ' ' + d['fill'], 155)
     ld = [_c('bc_ld')([('Головна', S), ('Документи', S + 'documents/'), (d['title'], url)]),
           {'@context': 'https://schema.org', '@type': 'WebPage', 'name': d['title'], 'description': desc, 'url': url, 'inLanguage': 'uk',
@@ -232,6 +235,7 @@ def term_page(t):
 <p class="post-lead">{_e(t['plain'])}</p>
 {('<aside class="short"><b>Приклад</b><p>' + _e(t['example']) + '</p></aside>') if t.get('example') else ''}
 {mean}
+{('<h2>Що варто знати</h2>' + ''.join(f'<p>{_e(x)}</p>' for x in t['more'])) if t.get('more') else ''}
 <h2>Де ви можете це побачити</h2><p>{_e(t['where'])}</p>
 {('<h2>Пов’язані документи</h2><ul class="related">' + ''.join(f'<li><a href="{r}documents/{d}/">{_e(D.DOCS[d]["title"])}</a></li>' for d in docs) + '</ul>') if docs else ''}
 {('<h2>Послуги, де трапляється цей термін</h2>' + _svc_links(svcs, r)) if svcs else ''}

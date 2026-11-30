@@ -7,15 +7,17 @@
   // Стара адреса *.workers.dev лишається увімкненою — вона потрібна для 301-редиректу.
   "workers_dev": true,
   "routes": [
-    { "pattern": "yak-guide.com", "custom_domain": true }
+    { "pattern": "yak-guide.com", "custom_domain": true },
+    // www → 301 на основний домен (worker/index.js); custom domain сам створює DNS-запис.
+    { "pattern": "www.yak-guide.com", "custom_domain": true }
   ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
     // Worker отримує всі запити першим, інакше статичні файли старого хоста віддавалися б без редиректу.
     "run_worker_first": true,
-    // Поточна поведінка: /about -> /about/ і порожній 404.
+    // /about -> /about/ (Assets віддає 307, worker перетворює на 301); неіснуючі адреси -> 404.html зі статусом 404.
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "404-page"
   }
 }

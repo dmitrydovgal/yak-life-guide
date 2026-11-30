@@ -6,4 +6,5 @@
 - Локальний запуск: `python -m http.server 5173` і відкрити http://localhost:5173
 - Дані: відкритий реєстр [Гід з державних послуг](https://guide.diia.gov.ua/) (CC BY 4.0), текст скорочено. Оновлення: `cd _build && python build.py` (потрібен `registry.json` з `/register/download/json/`).
 - Статичні SEO-сторінки (блог, інструкції, події, послуги, sitemap.xml, robots.txt): `cd _build && python build_pages.py`. Базова адреса сайту — константа `SITE` у `_build/build_blog.py`; змінюйте її лише при підключенні власного домену.
+- SEO: `<title>` і `description` сторінок послуг генерує `build_pages.py` (стисла назва + вартість/строк), додаткові тексти розділів, подій і глосарію — у `_build/seo_texts.py`. `lastmod` у sitemap — дата останньої зміни вмісту сторінки (історія в `_build/page_dates.json`, комітьте її разом зі сторінками). Канонізацію адрес (https, без www, 301 замість 307) робить `worker/index.js`.
 - Матеріали мають інформаційний характер і не є юридичною консультацією.
