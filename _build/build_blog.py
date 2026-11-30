@@ -4,7 +4,7 @@ import json, os, html, sys
 sys.stdout.reconfigure(encoding='utf-8')
 from articles import ARTICLES, SRC, DATE
 
-SITE = 'https://yak-life-guide.dmitriy-dovgal28.workers.dev/'
+SITE = 'https://yak-guide.com/'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 e = html.escape
 # Google Tag Manager: один контейнер для всіх згенерованих сторінок (головна index.html містить той самий код вручну)

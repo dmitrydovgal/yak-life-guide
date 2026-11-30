@@ -9,3 +9,5 @@ README.md
 !icon-192.png
 !icon-512.png
 __pycache__
+wrangler.jsonc
+worker

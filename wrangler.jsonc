@@ -1,0 +1,21 @@
+{
+  // Worker сайту «Як?»: статичні файли з кореня репозиторію + 301 зі старої адреси workers.dev (worker/index.js).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yak-life-guide",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  // Стара адреса *.workers.dev лишається увімкненою — вона потрібна для 301-редиректу.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "yak-guide.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Worker отримує всі запити першим, інакше статичні файли старого хоста віддавалися б без редиректу.
+    "run_worker_first": true,
+    // Поточна поведінка: /about -> /about/ і порожній 404.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
