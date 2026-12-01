@@ -47,7 +47,7 @@ i[data-lucide],svg.lucide{width:20px;height:20px;flex:none;stroke-width:1.75}
 .searchbox{position:relative;display:flex;align-items:center;border:1px solid var(--bd);border-radius:999px;background:#fff;height:56px;padding:0 8px 0 20px;text-align:left;transition:border-color .15s,box-shadow .15s}
 .searchbox:hover{border-color:#bdc1c6}
 .searchbox:focus-within{border-color:var(--bl);box-shadow:0 0 0 3px var(--blh)}
-.searchbox .lead{color:var(--tx2);margin-right:12px}
+.searchbox .lead{color:var(--tx2);margin:0 12px 0 0;flex-shrink:0;display:block}
 .searchbox input{flex:1;border:0;outline:0;font:inherit;font-size:17px;background:transparent;color:var(--tx);min-width:0;height:100%}
 .searchbox .go{border:0;background:var(--bl);color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .searchbox .go:hover{background:#1765cc}
