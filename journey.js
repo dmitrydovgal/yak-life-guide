@@ -91,9 +91,9 @@
     }
     return '<fieldset class="grp j-q" data-q="' + q.id + '"><legend>' + esc(q.title) + '</legend><p class="muted j-why">' + esc(q.why) + '</p>' + tip +
       '<div class="opts">' + q.options.map(function (o) {
-        var tags = (o.tags || []).map(function (t) { return '<span class="chip j-tag">' + esc(t) + '</span>'; }).join('');
-        var pc = (o.pros ? '<small class="j-pro">+ ' + esc(o.pros) + '</small>' : '') + (o.cons ? '<small class="j-con">− ' + esc(o.cons) + '</small>' : '');
-        return '<label class="opt"><input type="radio" name="q-' + q.id + '" value="' + esc(o.id) + '"' + (S.ans[q.id] === o.id ? ' checked' : '') + '><span><b>' + esc(o.label) + tags + '</b>' + (o.hint ? '<small>' + esc(o.hint) + '</small>' : '') + pc + '</span></label>';
+        var tags = (o.tags || []).map(function (t) { return ' <span class="chip j-tag">' + esc(t) + '</span>'; }).join('');
+        var pc = (o.pros ? ' <small class="j-pro">+ ' + esc(o.pros) + '</small>' : '') + (o.cons ? ' <small class="j-con">− ' + esc(o.cons) + '</small>' : '');
+        return '<label class="opt"><input type="radio" name="q-' + q.id + '" value="' + esc(o.id) + '"' + (S.ans[q.id] === o.id ? ' checked' : '') + '><span><b>' + esc(o.label) + tags + '</b>' + (o.hint ? ' <small>' + esc(o.hint) + '</small>' : '') + pc + '</span></label>';
       }).join('') + '</div></fieldset>';
   }
 
@@ -246,7 +246,7 @@
     var nq = J.questions.length;
     var head = '<div class="j-head"><div><b>Ваш покроковий план</b><span class="muted">' + (nq ? 'Дайте відповідь на ' + nq + ' ' + plural(nq, 'питання', 'питання', 'питань') + ' — і ми покажемо, що робити саме вам.' : 'Відмічайте документи, які вже готові. Позначки збережуться на цьому пристрої.') + '</span></div>' +
       '<div class="j-bar" role="progressbar" aria-valuenow="' + p.pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Готовність"><i style="width:' + p.pct + '%"></i></div><span class="j-pct">' + p.pct + '%</span></div>';
-    var html = head + fitHtml() + J.questions.map(qHtml).join('');
+    var html = head + fitHtml() + '<div data-nosnippet>' + J.questions.map(qHtml).join('') + '</div>';
     if (!pend.length && eligible()) html += recHtml() + (stopped() ? '' : docsHtml() + formsHtml() + stepsHtml() + resultHtml());
     else if (pend.length) html += '<p class="muted j-wait">Коли ви відповісте' + (pend.length > 1 ? ' на всі питання' : '') + ', тут з’явиться ваш план: документи, кроки й результат.</p>';
     html += '<div class="j-actions"><button type="button" class="btn ghost" data-act="save">' + (saved ? 'Збережено ✓' : 'Зберегти план') + '</button>' +
@@ -329,7 +329,7 @@
       var chosen = ans && byId(q.options, ans);
       if (chosen && editing !== q.id) return '<div class="j-ans"><span class="muted">' + esc(q.title) + '</span><b>' + esc(chosen.label) + '</b><button type="button" class="j-edit" data-edit="' + q.id + '">Змінити</button></div>';
       return '<fieldset class="grp j-q" data-q="' + q.id + '"><legend>' + esc(q.title) + '</legend><p class="muted j-why">' + esc(q.why) + '</p><div class="opts">' +
-        q.options.map(function (o) { return '<label class="opt"><input type="radio" name="q-' + q.id + '" value="' + o.id + '"' + (ans === o.id ? ' checked' : '') + '><span><b>' + esc(o.label) + '</b>' + (o.hint ? '<small>' + esc(o.hint) + '</small>' : '') + '</span></label>'; }).join('') + '</div></fieldset>';
+        q.options.map(function (o) { return '<label class="opt"><input type="radio" name="q-' + q.id + '" value="' + o.id + '"' + (ans === o.id ? ' checked' : '') + '><span><b>' + esc(o.label) + '</b>' + (o.hint ? ' <small>' + esc(o.hint) + '</small>' : '') + '</span></label>'; }).join('') + '</div></fieldset>';
     }
     function draw() {
       var el = eligibility(), inc = parseFloat(A.income), ready = A.act && A.staff && !isNaN(inc) && inc >= 0;
