@@ -14,8 +14,13 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    // Worker отримує всі запити першим, інакше статичні файли старого хоста віддавалися б без редиректу.
-    "run_worker_first": true,
+    // Worker запускається першим лише для сторінок (HTML: «/», «/about/», «/about» → 301) і невідомих адрес.
+    // Файли з розширенням (css, js, png, ico, xml, txt, webmanifest) віддає Assets напряму — без виклику Worker
+    // і без витрат ліміту запитів. Кеш-заголовки для них — у файлі _headers.
+    "run_worker_first": [
+      "/*",
+      "!/*.css", "!/*.js", "!/*.png", "!/*.ico", "!/*.xml", "!/*.txt", "!/*.webmanifest"
+    ],
     // /about -> /about/ (Assets віддає 307, worker перетворює на 301); неіснуючі адреси -> 404.html зі статусом 404.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

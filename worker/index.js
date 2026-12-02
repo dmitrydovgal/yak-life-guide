@@ -3,8 +3,8 @@
 // - http → https;
 // - нормалізацію слеша й /index.html, яку робить Assets (html_handling) тимчасовим 307, перетворюємо на 301.
 // Preview-URL версій (*.workers.dev з іншим ім'ям) обслуговуються без змін, тож петлі редиректів бути не може.
-export const OLD_HOST = 'yak-life-guide.dmitriy-dovgal28.workers.dev';
-export const NEW_ORIGIN = 'https://yak-guide.com';
+const OLD_HOST = 'yak-life-guide.dmitriy-dovgal28.workers.dev';
+const NEW_ORIGIN = 'https://yak-guide.com';
 const MAIN_HOST = new URL(NEW_ORIGIN).hostname;
 const ALIAS_HOSTS = new Set([OLD_HOST, 'www.' + MAIN_HOST]);
 
@@ -36,7 +36,7 @@ export default {
 
 // Кешування в браузері. HTML лишається як є (max-age=0, must-revalidate), щоб оновлення сторінок бачили одразу.
 // CSS/JS з ?v=<хеш> (версію ставить збірка) — на рік: нова версія файлу має нову адресу.
-export function cacheControl(url) {
+function cacheControl(url) {
   const ext = (url.pathname.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase();
   if (!ext || ext === 'html') return null;
   if ((ext === 'css' || ext === 'js') && url.searchParams.has('v')) return 'public, max-age=31536000, immutable';

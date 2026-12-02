@@ -1,0 +1,12 @@
+# Заголовки для файлів, які Cloudflare Assets віддає напряму (без запуску Worker).
+# CSS/JS підключаються з ?v=<хеш> (версію ставить збірка), тож нова версія має нову адресу.
+/*.css
+  Cache-Control: public, max-age=2592000
+/*.js
+  Cache-Control: public, max-age=2592000
+/*.png
+  Cache-Control: public, max-age=604800
+/*.ico
+  Cache-Control: public, max-age=604800
+/*.webmanifest
+  Cache-Control: public, max-age=604800
