@@ -641,7 +641,7 @@
     const bc = [['Головна', '#/'], [cat.title, '#/c/' + cat.id], [base0.title]];
     const mount = html => { app.innerHTML = `<article class="container narrow-m"><div class="page-head">${crumbs(bc)}
       <div class="title-row"><h1>${esc(base0.title)}</h1>${saveBtn(id)}</div><p class="lead">${esc(base0.summary)}</p>
-      <div class="meta"><span>${ic('clock')} Приблизно ${esc((opt && opt.over.time) || base0.time)}</span></div>
+      <div class="meta"><span>${ic('clock')} ${esc(((opt && opt.over.time) || base0.time).replace(/^(?=\d)/, 'Приблизно ').replace(/^залежить/, 'Строк залежить'))}</span></div>
       ${plan.steps.length > 1 ? svcProg(plan, cur, base) : ''}</div>${html}</article>`; lucide.createIcons(); refreshSaveUI(); window.scrollTo(0, 0); };
     const actions = (label, icn) => `<div class="actions"><a class="btn ghost" href="${backHref}">${ic('arrow-left')} Назад</a><button class="btn primary" type="submit">${label} ${ic(icn || 'arrow-right')}</button></div>`;
     const go = k => { location.hash = `${base}/${k}`; };
