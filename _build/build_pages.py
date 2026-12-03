@@ -348,6 +348,8 @@ def split(x): return x.split('|') if isinstance(x, str) else x
 
 def ins_page(i):
     ins = INS[i]; cat = CATS[ins['cat']]; url = f'{SITE}i/{i}/'
+    seo = seo_texts.INS_SEO.get(i, {})
+    h1 = seo.get('h1', ins['title'])
     parts = []
     if ins.get('flow') == 'komunalka':
         sv = X['SERVICES']
@@ -378,14 +380,17 @@ def ins_page(i):
                 ov = o['over']
                 parts.append(f'<h3>{e(o["label"])}</h3><p>{e(ov.get("why", o["desc"]))}</p>' + (('<ul>' + ''.join(f'<li>{e(n)}</li>' for n in ov['needs']) + '</ul>') if ov.get('needs') else '') + steps_ol([split(s) for s in ov['steps']]))
         parts.append('<h2>Можливі способи</h2><ul>' + ''.join(f'<li><b>{e(m[0])}.</b> {e(m[1])}</li>' for m in ins['methods']) + '</ul>')
+        for head, intro, items, after in seo.get('blocks', []):
+            parts.append(f'<h2>{e(head)}</h2><p>{e(intro)}</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in items) + f'</ul><p>{e(after)}</p>')
+        if seo.get('links'): parts.append('<p>Докладніше: ' + ' · '.join(f'<a href="{u}">{e(t)}</a>' for t, u in seo['links']) + '.</p>')
         parts.append('<h2>Часті запитання</h2>' + ''.join(f'<details><summary>{e(q[0])}</summary><p>{e(q[1])}</p></details>' for q in ins['faq']))
         parts.append('<h2>Офіційні посилання</h2><ul>' + ''.join(f'<li><a href="{l[1]}" target="_blank" rel="noopener noreferrer">{e(l[0])}</a></li>' for l in ins['links']) + '</ul>')
     others = [k for k, v in INS.items() if v['cat'] == ins['cat'] and k != i][:5]
     body = f'''<article class="container post">
 {crumbs([('Головна', ''), (cat['title'], f'c/{cat["id"]}/'), (ins['title'], '')], '../../')}
 <p class="post-cat">{e(cat["title"])}</p>
-<h1>{e(ins["title"])}</h1>
-<p class="post-meta">Орієнтовний час: {e(ins["time"])} · Оновлено: {human(DATE)}</p>
+<h1>{e(h1)}</h1>
+<p class="post-meta">Орієнтовний час: {e(ins["time"])} · Оновлено: {human(seo.get("updated", DATE))}</p>
 <p class="post-lead">{e(ins["summary"])}</p>
 {'' if i == 'fop-group' or i in journey.INS_ED else cta('../../#/i/' + i, 'Персональна інструкція', 'Вкажіть місто та відповідь на кілька запитань, і ми підставимо кроки під вашу ситуацію.', 'Отримати персональну інструкцію')}
 {''.join(parts)}
@@ -396,7 +401,7 @@ def ins_page(i):
     ld = [bc_ld([('Головна', SITE), (cat['title'], f'{SITE}c/{cat["id"]}/'), (ins['title'], url)])]
     faq = [] if ins.get('flow') else ins['faq']
     if faq: ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q[0], 'acceptedAnswer': {'@type': 'Answer', 'text': q[1]}} for q in faq]})
-    return page(2, f'{ins["title"]} Покрокова інструкція — Як?', cut(ins['summary'] + (' Покрокова інструкція з посиланнями на офіційні сервіси.' if len(ins['summary']) < 90 else ''), 155), url, body, ld_script(ld), 'article', 'topics')
+    return page(2, seo.get('title') or f'{ins["title"]} Покрокова інструкція — Як?', seo.get('desc') or cut(ins['summary'] + (' Покрокова інструкція з посиланнями на офіційні сервіси.' if len(ins['summary']) < 90 else ''), 155), url, body, ld_script(ld), 'article', 'topics')
 
 for i in INS:
     write(f'i/{i}/index.html', ins_page(i)); URLS.append(f'{SITE}i/{i}/')

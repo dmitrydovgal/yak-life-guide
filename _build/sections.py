@@ -218,6 +218,13 @@ def term_page(t):
     r = '../../'; S = _c('SITE'); url = f'{S}glossary/{t["slug"]}/'
     svcs = _TERM_SVCS.get(t['slug'], [])
     docs = [d for d in t['docs'] if D.DOCS[d].get('page') is not False]
+    sample = ''
+    if t.get('sample'):
+        sample = ('<h2>Зразок структури заяви</h2><p>Це орієнтовна схема, а не офіційний бланк. Замініть підказки в дужках своїми даними; якщо установа вимагає інші відомості, додайте їх.</p>'
+                  '<aside class="short"><p>' + '<br>'.join(_e(x) for x in t['sample']) + '</p></aside>')
+    links = ''
+    if t.get('links'):
+        links = '<h2>Корисні інструкції</h2><ul class="related">' + ''.join(f'<li><a href="{r}{u}">{_e(a)}</a></li>' for a, u in t['links']) + '</ul>'
     mean = ''
     if t.get('meanings'):
         mean = ('<h2>' + ('Що важливо розрізняти' if len(t['meanings']) > 1 else 'Важливо знати') + '</h2><dl class="meanings">'
@@ -226,6 +233,8 @@ def term_page(t):
     if t.get('src'):
         src = (f'<p class="source">Юридичне визначення: <a href="{_e(t["src"][1])}" target="_blank" rel="noopener noreferrer">{_e(t["src"][0])}</a>. '
                'Ми пояснюємо спрощено — точне формулювання дивіться в документі.</p>')
+    if t.get('extra_src'):
+        src += '<p class="source">Також: ' + ' · '.join(f'<a href="{_e(u)}" target="_blank" rel="noopener noreferrer">{_e(a)}</a>' for a, u in t['extra_src']) + '.</p>'
     others = [x for x in G.TERMS if x['slug'] != t['slug']]
     body = f'''<article class="container post termpage">
 {_c('crumbs')([('Головна', ''), ('Глосарій', 'glossary/'), (t['term'], '')], r)}
@@ -235,7 +244,7 @@ def term_page(t):
 <p class="post-lead">{_e(t['plain'])}</p>
 {('<aside class="short"><b>Приклад</b><p>' + _e(t['example']) + '</p></aside>') if t.get('example') else ''}
 {mean}
-{('<h2>Що варто знати</h2>' + ''.join(f'<p>{_e(x)}</p>' for x in t['more'])) if t.get('more') else ''}
+{('<h2>Що варто знати</h2>' + ''.join(f'<p>{_e(x)}</p>' for x in t['more'])) if t.get('more') else ''}{sample}{links}
 <h2>Де ви можете це побачити</h2><p>{_e(t['where'])}</p>
 {('<h2>Пов’язані документи</h2><ul class="related">' + ''.join(f'<li><a href="{r}documents/{d}/">{_e(D.DOCS[d]["title"])}</a></li>' for d in docs) + '</ul>') if docs else ''}
 {('<h2>Послуги, де трапляється цей термін</h2>' + _svc_links(svcs, r)) if svcs else ''}
@@ -243,8 +252,8 @@ def term_page(t):
 <p class="mt"><a href="{r}glossary/">← Усі терміни</a></p>
 {_c('FOOT')}
 </article>'''
-    title = f'{t["term"]} — що це означає простими словами | Як?'
-    desc = _c('cut')(t['plain'], 155)
+    title = t.get('seo_title') or f'{t["term"]} — що це означає простими словами | Як?'
+    desc = t.get('desc') or _c('cut')(t['plain'], 155)
     ld = [_c('bc_ld')([('Головна', S), ('Глосарій', S + 'glossary/'), (t['term'], url)]),
           {'@context': 'https://schema.org', '@type': 'DefinedTerm', 'name': t['term'], 'description': desc, 'url': url, 'inLanguage': 'uk',
            'inDefinedTermSet': S + 'glossary/', **({'alternateName': t['aka']} if t.get('aka') else {})}]
