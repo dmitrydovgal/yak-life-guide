@@ -240,8 +240,9 @@ ARTICLES = [
 from articles_new import NEW
 from articles_batch2 import NEW2
 from articles_batch3 import NEW3
+from articles_batch4 import NEW4
 _OLD_REPLACED = ('yak-oplatyty-komunalni-poslugy-onlain', 'yak-vidkryty-fop-onlain')
-ARTICLES = NEW3 + NEW + NEW2 + [a for a in ARTICLES if a['slug'] not in _OLD_REPLACED]
+ARTICLES = NEW4 + NEW3 + NEW + NEW2 + [a for a in ARTICLES if a['slug'] not in _OLD_REPLACED]
 
 
 # Дати публікації/оновлення беремо з git-історії файлу статті (а не однакову дату для всіх).

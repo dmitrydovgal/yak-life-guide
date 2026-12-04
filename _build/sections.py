@@ -227,8 +227,11 @@ def term_page(t):
         links = '<h2>Корисні інструкції</h2><ul class="related">' + ''.join(f'<li><a href="{r}{u}">{_e(a)}</a></li>' for a, u in t['links']) + '</ul>'
     mean = ''
     if t.get('meanings'):
-        mean = ('<h2>' + ('Що важливо розрізняти' if len(t['meanings']) > 1 else 'Важливо знати') + '</h2><dl class="meanings">'
+        mt = t.get('meanings_title') or ('Що важливо розрізняти' if len(t['meanings']) > 1 else 'Важливо знати')
+        mean = (f'<h2>{_e(mt)}</h2><dl class="meanings">'
                 + ''.join(f'<dt>{_e(a)}</dt><dd>{_e(b)}</dd>' for a, b in t['meanings']) + '</dl>')
+    # Необов'язкові розділи терміна: [(заголовок H2, [абзаци])] — показуються після «Що важливо розрізняти».
+    secs = ''.join(f'<h2>{_e(h)}</h2>' + ''.join(f'<p>{_e(p)}</p>' for p in ps) for h, ps in t.get('sections', []))
     src = ''
     if t.get('src'):
         src = (f'<p class="source">Юридичне визначення: <a href="{_e(t["src"][1])}" target="_blank" rel="noopener noreferrer">{_e(t["src"][0])}</a>. '
@@ -239,11 +242,11 @@ def term_page(t):
     body = f'''<article class="container post termpage">
 {_c('crumbs')([('Головна', ''), ('Глосарій', 'glossary/'), (t['term'], '')], r)}
 <p class="post-cat">Глосарій</p>
-<h1>{_e(t['term'])}</h1>
+<h1>{_e(t.get('h1') or t['term'])}</h1>
 {('<p class="muted">Також кажуть: ' + _e(', '.join(t['aka'])) + '</p>') if t.get('aka') else ''}
 <p class="post-lead">{_e(t['plain'])}</p>
 {('<aside class="short"><b>Приклад</b><p>' + _e(t['example']) + '</p></aside>') if t.get('example') else ''}
-{mean}
+{mean}{secs}
 {('<h2>Що варто знати</h2>' + ''.join(f'<p>{_e(x)}</p>' for x in t['more'])) if t.get('more') else ''}{sample}{links}
 <h2>Де ви можете це побачити</h2><p>{_e(t['where'])}</p>
 {('<h2>Пов’язані документи</h2><ul class="related">' + ''.join(f'<li><a href="{r}documents/{d}/">{_e(D.DOCS[d]["title"])}</a></li>' for d in docs) + '</ul>') if docs else ''}
