@@ -628,6 +628,14 @@ I('disability-assess', 'social', 'Як встановити інвалідніс
   ['МОЗ: оцінювання повсякденного функціонування (буклет)|https://moz.gov.ua/storage/uploads/3171c654-5f4f-4f1c-b13a-dbedf8518164/EKOPFO_buklet_vertikal.pdf', 'Постанова КМУ № 1338 про оцінювання функціонування|https://zakon.rada.gov.ua/rada/show/1338-2024-%D0%BF', 'Пенсійний фонд: пенсія по інвалідності|https://www.pfu.gov.ua/kh/261057-pfu-roz-yasnyuye-pensiya-po-invalidnosti/'],
   'інвалідність експертна команда мсек оцінювання повсякденного функціонування група інвалідності', 'Починайте з лікаря: направлення створює він, а не ви.');
 
+/* Послуги на головній поруч із розділами: [id, назва, іконка] */
+const HOME_SERVICES = [
+  ['marriage-register', 'Шлюб', 'heart'],
+  ['military-registration', 'Військовий облік', 'shield'],
+  ['pension-apply', 'Пенсія', 'hourglass'],
+  ['birth-benefit', 'Допомога при народженні', 'baby']
+];
+
 /* Популярне */
 const POPULAR = ['komunalka', 'fop-open', 'passport-replace', 'family-doctor', 'car-reregister', 'death-relative', 'flat-check', 'subsidy'];
 const POPULAR_Q = [

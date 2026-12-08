@@ -185,8 +185,7 @@
         <p class="hero-sub">Просто про важливе в Україні</p>
         ${searchField('homeSearch', 'Що вам потрібно зробити?')}
         <p class="hint">Наприклад: <a href="#/search/комуналка">комуналка</a>, <a href="#/search/ФОП">ФОП</a>, <a href="#/search/паспорт">паспорт</a></p>
-        <div class="cats">${CATS.map(c => `<a class="cat" href="#/c/${c.id}">${ic(c.icon)}<span>${esc(c.title)}</span></a>`).join('')}</div>
-        <p class="ev-link">Або почніть із життєвої події: ${['birth', 'death', 'passport', 'move'].map(id => { const e = evById(id); return `<a href="#/e/${id}">${esc(e.title)}</a>`; }).join('')}<a class="all" href="#/events">Усі події ${ic('arrow-right', 'sm')}</a></p>
+        <div class="cats">${CATS.map(c => `<a class="cat" href="#/c/${c.id}">${ic(c.icon)}<span>${esc(c.title)}</span></a>`).join('')}${HOME_SERVICES.filter(([id]) => INS[id]).map(([id, t, i]) => `<a class="cat" href="#/i/${id}">${ic(i)}<span>${esc(t)}</span></a>`).join('')}</div>
       </div></section>
       <section class="container home-lists">
         <div><h2 class="h2">Популярні запитання</h2><ul class="qlist">${POPULAR_Q.map(([q, id]) => `<li><a href="#/i/${id}">${ic('circle-help')}<span>${esc(q)}</span></a></li>`).join('')}</ul></div>
