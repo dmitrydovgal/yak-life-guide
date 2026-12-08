@@ -4,8 +4,8 @@
 "2026-12-07"
 ],
 "https://yak-guide.com/about/": [
-"9816ae3a0641e3b1",
-"2026-12-07"
+"946cae1af23f49fa",
+"2026-12-08"
 ],
 "https://yak-guide.com/blog/": [
 "4069417a116131c3",
@@ -172,16 +172,16 @@
 "2026-12-07"
 ],
 "https://yak-guide.com/c/docs/": [
-"f9f05edcee582050",
-"2026-12-07"
+"db4a4491de15ba99",
+"2026-12-08"
 ],
 "https://yak-guide.com/c/estate/": [
 "36d9616e0eb5ab80",
 "2026-12-07"
 ],
 "https://yak-guide.com/c/family/": [
-"6fa577aa0452eb72",
-"2026-12-07"
+"c5812b1b21e61225",
+"2026-12-08"
 ],
 "https://yak-guide.com/c/fop/": [
 "e8190b068ff83abf",
@@ -190,6 +190,10 @@
 "https://yak-guide.com/c/health/": [
 "939e390db97d7ba0",
 "2026-12-07"
+],
+"https://yak-guide.com/c/social/": [
+"2b0884a943cd6e4c",
+"2026-12-08"
 ],
 "https://yak-guide.com/c/utilities/": [
 "4ce5a839d1274afa",
@@ -516,12 +520,16 @@
 "2026-12-07"
 ],
 "https://yak-guide.com/i/": [
-"f39fa9b131b445a9",
-"2026-12-07"
+"5de020105d9ae39d",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/ambulance/": [
 "292deeb784ff01b5",
 "2026-12-07"
+],
+"https://yak-guide.com/i/birth-benefit/": [
+"d4da13699e7d8d1b",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/car-buy-used/": [
 "8e8cfc86da176bab",
@@ -544,24 +552,40 @@
 "2026-12-07"
 ],
 "https://yak-guide.com/i/certificate/": [
-"f54205ba092322b3",
-"2026-12-07"
+"4e7fa7f574c2129a",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/child-docs/": [
-"ca6bb1cf4d65eec0",
-"2026-12-07"
+"86dc95aaa9178749",
+"2026-12-08"
+],
+"https://yak-guide.com/i/criminal-record-extract/": [
+"410e458230aa39cc",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/death-cert/": [
-"145a00f15156187f",
-"2026-12-07"
+"3f59a46c13674c20",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/death-relative/": [
-"ca26710c059fb99b",
-"2026-12-07"
+"ae2a2962d2f220c1",
+"2026-12-08"
+],
+"https://yak-guide.com/i/debt-enforcement/": [
+"8cab1744833217d3",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/declaration/": [
 "ce5e6f96257fbdaf",
 "2026-12-07"
+],
+"https://yak-guide.com/i/disability-assess/": [
+"da6c1e9a4d5375a2",
+"2026-12-08"
+],
+"https://yak-guide.com/i/divorce/": [
+"2e4e6a52276a0531",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/family-doctor/": [
 "da6236bf1b5ad93a",
@@ -604,8 +628,12 @@
 "2026-12-07"
 ],
 "https://yak-guide.com/i/funeral/": [
-"bc95f7303e4226c6",
-"2026-12-07"
+"54bd9d53d0814052",
+"2026-12-08"
+],
+"https://yak-guide.com/i/idp-certificate/": [
+"6d6a6a4b212093eb",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/inherit/": [
 "774f924519301168",
@@ -615,17 +643,29 @@
 "b29a69175389dcdb",
 "2026-12-07"
 ],
+"https://yak-guide.com/i/marriage-register/": [
+"f23f48d9fe9c0ca0",
+"2026-12-08"
+],
 "https://yak-guide.com/i/meters/": [
 "9d345cc0a27302e3",
 "2026-12-07"
 ],
+"https://yak-guide.com/i/military-registration/": [
+"1de4d58d19168f5c",
+"2026-12-08"
+],
 "https://yak-guide.com/i/passport-get/": [
-"ec8bcfa8f8910b5a",
-"2026-12-07"
+"086559f545ef0d5a",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/passport-replace/": [
-"11057f64261b8634",
-"2026-12-07"
+"0faca9c3627d490c",
+"2026-12-08"
+],
+"https://yak-guide.com/i/pension-apply/": [
+"e74189fd8e07bcf0",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/provider-find/": [
 "2e317d9ba9b5bc18",
@@ -636,16 +676,24 @@
 "2026-12-07"
 ],
 "https://yak-guide.com/i/residence-reg/": [
-"11d907a833726c65",
-"2026-12-07"
+"c887d33fecf2d4b6",
+"2026-12-08"
+],
+"https://yak-guide.com/i/school-enroll/": [
+"6a5219c7acb14124",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/social-payments/": [
-"2b87a87c2f4e37cd",
-"2026-12-07"
+"4b3e5fbd13a6d880",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/subsidy/": [
 "70104f0c7a378489",
 "2026-12-07"
+],
+"https://yak-guide.com/i/unemployment/": [
+"477c8cb1b3e1288c",
+"2026-12-08"
 ],
 "https://yak-guide.com/i/utilities-debt/": [
 "97eac15d80a0cf97",
