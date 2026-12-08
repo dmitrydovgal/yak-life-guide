@@ -185,7 +185,7 @@
         <p class="hero-sub">Просто про важливе в Україні</p>
         ${searchField('homeSearch', 'Що вам потрібно зробити?')}
         <p class="hint">Наприклад: <a href="#/search/комуналка">комуналка</a>, <a href="#/search/ФОП">ФОП</a>, <a href="#/search/паспорт">паспорт</a></p>
-        <div class="cats">${CATS.map(c => `<a class="cat" href="#/c/${c.id}">${ic(c.icon)}<span>${esc(c.title)}</span></a>`).join('')}${HOME_SERVICES.filter(([id]) => INS[id]).map(([id, t, i]) => `<a class="cat" href="#/i/${id}">${ic(i)}<span>${esc(t)}</span></a>`).join('')}</div>
+        <div class="cats">${(() => { const t = CATS.map(c => `<a class="cat" href="#/c/${c.id}">${ic(c.icon)}<span>${esc(c.title)}</span></a>`).concat(HOME_SERVICES.filter(([id]) => INS[id]).map(([id, n, i]) => `<a class="cat" href="#/i/${id}">${ic(i)}<span>${esc(n)}</span></a>`)); const rows = []; for (let k = 0; k < t.length; k += 4) rows.push(`<div class="cats-row">${t.slice(k, k + 4).join('')}</div>`); return rows.join(''); })()}</div>
       </div></section>
       <section class="container home-lists">
         <div><h2 class="h2">Популярні запитання</h2><ul class="qlist">${POPULAR_Q.map(([q, id]) => `<li><a href="#/i/${id}">${ic('circle-help')}<span>${esc(q)}</span></a></li>`).join('')}</ul></div>
