@@ -628,7 +628,7 @@ def team_page():
     url = SITE + 'team/'
     cards = ''.join(
         f'<li class="tm-card">{_team_avatar(c, r)}<h3>{e(n)}</h3><p class="tm-role">{e(r)}</p>'
-        f'<p class="tm-d">{e(d)}</p><p class="tm-tag">Редакційний профіль · умовне ім’я</p></li>'
+        f'<p class="tm-d">{e(d)}</p></li>'  # TODO: вернуть <p class="tm-tag">Редакційний профіль · умовне ім’я</p> после решения
         for n, r, c, d in TEAM)
     body = """<article class="container team-page">
 """ + crumbs([('Головна', ''), ('Наша команда', '')], '../') + f"""
