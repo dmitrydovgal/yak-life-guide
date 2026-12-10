@@ -242,8 +242,14 @@ from articles_batch2 import NEW2
 from articles_batch3 import NEW3
 from articles_batch4 import NEW4
 from articles_batch5 import NEW5
+from articles_batch6 import NEW6
 _OLD_REPLACED = ('yak-oplatyty-komunalni-poslugy-onlain', 'yak-vidkryty-fop-onlain')
-ARTICLES = NEW5 + NEW4 + NEW3 + NEW + NEW2 + [a for a in ARTICLES if a['slug'] not in _OLD_REPLACED]
+ARTICLES = NEW6 + NEW5 + NEW4 + NEW3 + NEW + NEW2 + [a for a in ARTICLES if a['slug'] not in _OLD_REPLACED]
+
+from articles_deep import DEEP, CHECKED
+for _a in ARTICLES:
+    if _a['slug'] in DEEP:
+        _a.update(DEEP[_a['slug']]); _a['checked'] = CHECKED
 
 
 # Дати публікації/оновлення беремо з git-історії файлу статті (а не однакову дату для всіх).
