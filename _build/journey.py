@@ -575,7 +575,7 @@ def _steps_for(j, ch):
     return out
 
 
-def render_ed_static(ed, cond_label=None):
+def render_ed_static(ed, cond_label=None, natural=False):
     """Редакційний зміст для індексації (у браузері — в «Повній довідці»; інтерактивно показує journey.js)."""
     out = []
     if ed.get('fit'): out.append('<h2>Кому підходить</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in ed['fit']) + '</ul>')
@@ -586,8 +586,10 @@ def render_ed_static(ed, cond_label=None):
         for qid, oid in (b.get('if') or {}).items():
             q = qs.get(qid); ids = oid if isinstance(oid, list) else [oid]
             labs = [o['label'].lower() for o in (q['options'] if q else []) if o['id'] in ids]
-            if q and labs: cond = f' <span class="muted">({e(q["title"].rstrip("?"))}: {e(" / ".join(labs))})</span>'
-        out.append(f'<h3>{e(b["t"])}{cond}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in b['items']) + '</ul>'
+            if q and labs:
+                if natural: cond = f'<p class="muted">Підходить, якщо на запитання «{e(q["title"])}» ваша відповідь: {e(" / ".join(labs))}.</p>'
+                else: cond = f' <span class="muted">({e(q["title"].rstrip("?"))}: {e(" / ".join(labs))})</span>'
+        out.append(f'<h3>{e(b["t"])}{"" if natural else cond}</h3>{cond if natural else ""}<ul>' + ''.join(f'<li>{e(x)}</li>' for x in b['items']) + '</ul>'
                    + (f'<p><a href="{e(b["link"][1])}">{e(b["link"][0])}</a></p>' if b.get('link') else ''))
     if ed.get('online'): out.append('<h2>Що зробити на офіційному сайті</h2><ol>' + ''.join(f'<li>{e(x)}</li>' for x in ed['online']) + '</ol>')
     if ed.get('after'): out.append('<h2>Після подачі</h2><ul>' + ''.join(f'<li>{e(x)}</li>' for x in ed['after']) + '</ul>')

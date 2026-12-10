@@ -362,8 +362,11 @@ def ins_page(i):
         jd = {'type': 'ed-page', 'id': i, 'name': ins['title'], 'ed': ed, 'questions': []}
         data = json.dumps(jd, ensure_ascii=False).replace('</', '<\\/')
         parts.append(f'<aside class="short"><b>Простими словами</b><p>{e(ed["intro"])}</p></aside><div class="j-root" id="journey" data-sid="{i}"></div>'
-                     f'<div class="j-ref" id="j-ref">{journey.render_ed_static(ed)}</div>'
+                     f'<div class="j-ref" id="j-ref">{journey.render_ed_static(ed, natural=True)}</div>'
                      f'<script type="application/json" id="journey-data">{data}</script><script src="../../journey.js" defer></script>')
+        for head, intro, items, after in seo.get('blocks', []):
+            parts.append(f'<h2>{e(head)}</h2><p>{e(intro)}</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in items) + f'</ul><p>{e(after)}</p>')
+        if seo.get('links'): parts.append('<p>Джерела й докладніше: ' + ' · '.join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{e(t)}</a>' if u.startswith('http') else f'<a href="{u}">{e(t)}</a>' for t, u in seo['links']) + '.</p>')
         parts.append('<h2>Часті запитання</h2>' + ''.join(f'<details><summary>{e(q[0])}</summary><p>{e(q[1])}</p></details>' for q in ins['faq']))
         parts.append('<h2>Офіційні посилання</h2><ul>' + ''.join(f'<li><a href="{l[1]}" target="_blank" rel="noopener noreferrer">{e(l[0])}</a></li>' for l in ins['links']) + '</ul>')
     elif i == 'fop-group':
