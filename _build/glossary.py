@@ -222,6 +222,9 @@ TERMS = [
      'src': ('Закон України «Про нотаріат»', _Z + '3425-12'), 'docs': [], 'rx': r'нотаріальн'},
 ]
 
+from glossary_mil import TERMS_NEW
+TERMS += TERMS_NEW
+
 TERM_BY_SLUG = {t['slug']: t for t in TERMS}
 
 

@@ -440,7 +440,7 @@
 "2026-12-10"
 ],
 "https://yak-guide.com/glossary/": [
-"37f9768a14be06c5",
+"8ed602cd1525e058",
 "2026-12-10"
 ],
 "https://yak-guide.com/glossary/administratyvna-posluha/": [
@@ -470,6 +470,10 @@
 "https://yak-guide.com/glossary/dracs/": [
 "6744d58293ec06e1",
 "2026-12-07"
+],
+"https://yak-guide.com/glossary/e-napravlennia/": [
+"1e825e43cbd0781f",
+"2026-12-10"
 ],
 "https://yak-guide.com/glossary/fop/": [
 "73c5fe7d593bd38f",
@@ -503,9 +507,21 @@
 "6535b498ed57558a",
 "2026-12-07"
 ],
+"https://yak-guide.com/glossary/oscpv/": [
+"91b2c440bb837d8c",
+"2026-12-10"
+],
 "https://yak-guide.com/glossary/pilha/": [
 "f406db2b641c2b2b",
 "2026-12-07"
+],
+"https://yak-guide.com/glossary/pmg/": [
+"8f3fb226051ef969",
+"2026-12-10"
+],
+"https://yak-guide.com/glossary/povistka-tck/": [
+"769e00662b54dcda",
+"2026-12-10"
 ],
 "https://yak-guide.com/glossary/prozhytkovyi-minimum/": [
 "ba1789a75d7ff597",
@@ -519,6 +535,10 @@
 "609fa77eb3837f21",
 "2026-12-07"
 ],
+"https://yak-guide.com/glossary/tck/": [
+"749f624b6f8859eb",
+"2026-12-10"
+],
 "https://yak-guide.com/glossary/tsnap/": [
 "6ef272dc31dd6d34",
 "2026-12-07"
@@ -527,6 +547,18 @@
 "8f62e5b23d95cb48",
 "2026-12-07"
 ],
+"https://yak-guide.com/glossary/vidstrochka-vid-pryzovu/": [
+"ef9bcf666aba03d3",
+"2026-12-10"
+],
+"https://yak-guide.com/glossary/viyskovo-oblikovyi-dokument/": [
+"bdf851271275dcbc",
+"2026-12-10"
+],
+"https://yak-guide.com/glossary/vlk/": [
+"4f6a814c54d132d8",
+"2026-12-10"
+],
 "https://yak-guide.com/glossary/vpo/": [
 "931c5297b6ef6a22",
 "2026-12-10"
@@ -534,6 +566,10 @@
 "https://yak-guide.com/glossary/vytiah/": [
 "0318e9ffc6f8b487",
 "2026-12-07"
+],
+"https://yak-guide.com/glossary/yedrtz/": [
+"03f0e00bd66e7e9c",
+"2026-12-10"
 ],
 "https://yak-guide.com/glossary/zaiava-anketa/": [
 "23ff4f2c84eb870e",
