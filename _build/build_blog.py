@@ -79,7 +79,7 @@ def page(depth, title, desc, canonical, body, extra_head='', og_type='website', 
 <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">{menu}</button>
 </div></header>
 <main>{body}</main>
-<footer class="footer"><div class="container foot-row"><span>Як? — незалежний інформаційний гід, не державний портал. Матеріали не є юридичною консультацією.</span><span class="foot-links"><a href="{r}blog/" >Блог</a><a href="{r}i/">Усі теми</a><a href="{r}e/">Життєві події</a><a href="{r}documents/">Документи</a><a href="{r}glossary/">Глосарій</a><a href="{r}local/">Місцеві сервіси</a><a href="{r}popular/">Популярні питання</a><a href="{r}about/">Про проєкт</a><a href="{r}contacts/">Контакти</a><a href="{r}editorial-policy/">Редакційна політика</a>{"" if "/s/" in canonical else f'<a href="{r}privacy/">Конфіденційність</a>'}</span></div></footer>
+<footer class="footer"><div class="container foot-row"><span>Як? — незалежний інформаційний гід, не державний портал. Матеріали не є юридичною консультацією.</span><span class="foot-links"><a href="{r}blog/" >Блог</a><a href="{r}i/">Усі теми</a><a href="{r}e/">Життєві події</a><a href="{r}documents/">Документи</a><a href="{r}glossary/">Глосарій</a><a href="{r}local/">Місцеві сервіси</a><a href="{r}popular/">Популярні питання</a><a href="{r}about/">Про проєкт</a><a href="{r}team/">Наша команда</a><a href="{r}contacts/">Контакти</a><a href="{r}editorial-policy/">Редакційна політика</a>{"" if "/s/" in canonical else f'<a href="{r}privacy/">Конфіденційність</a>'}</span></div></footer>
 <script>document.getElementById('burger').onclick=function(){{var h=document.getElementById('header'),o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)}}</script>
 </body>
 </html>
@@ -150,7 +150,7 @@ def article_page(a):
 <nav class="crumbs" aria-label="Навігація"><ol><li><a href="../../">Головна</a><span class="sep">›</span></li><li><a href="../">Блог</a><span class="sep">›</span></li><li><span aria-current="page" title="{e(a["title"])}">{e(a["title"])}</span></li></ol></nav>
 <p class="post-cat">{e(a["cat"])}</p>
 <h1>{e(a["title"])}</h1>
-<p class="post-meta">Автор: <a href="../../about/">Редакція Як</a> · Опубліковано: <time datetime="{a['date']}">{human(a['date'])}</time>{upd} · {a["min"]} хв читання · <a href="../../editorial-policy/">Як ми перевіряємо</a></p>
+<p class="post-meta">Підготовлено <a href="../../team/">редакцією «Як?»</a> · Опубліковано: <time datetime="{a['date']}">{human(a['date'])}</time>{upd} · {a["min"]} хв читання · <a href="../../editorial-policy/">Як ми перевіряємо</a></p>
 {lead_html}
 {short_html}
 {toc_html}

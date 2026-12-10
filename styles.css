@@ -613,3 +613,20 @@ a.kp:hover i{background:#d2e3fc}
 .lmini-foot small{color:var(--tx2);font-size:13px}
 .lp-all{margin:6px 0 0;font-size:15px}
 @media (max-width:600px){.lcard,.lmini,.local-pick{padding:14px}.lcard-actions .btn,.lmini-foot .btn{width:100%}}
+
+/* team page */
+.team-page{padding-top:20px;padding-bottom:32px}
+.team-page h1{font-size:clamp(28px,4vw,38px);margin:6px 0 10px}
+.team-page .post-lead{max-width:760px}
+.team-page h2{font-size:23px;margin:34px 0 14px}
+.tm-note{background:var(--blh);border-radius:var(--r);padding:16px 20px;margin:20px 0;max-width:760px;font-size:16px;line-height:1.65;color:#174ea6}
+.tm-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tm-card{border:1px solid var(--bd);border-radius:var(--r);padding:22px 20px 20px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center}
+.tm-av{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto 14px}
+.tm-card h3{font-size:19px;margin:0 0 2px}
+.tm-role{font-weight:600;color:var(--bl);font-size:15px;margin:0 0 10px}
+.tm-d{font-size:15px;line-height:1.6;color:var(--tx);margin:0 0 12px}
+.tm-tag{font-size:12px;color:var(--tx2);margin:auto 0 0;padding-top:8px;border-top:1px solid var(--bd);width:100%}
+.tm-how{margin-top:12px}
+@media (max-width:1000px){.tm-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tm-grid{grid-template-columns:1fr}}
