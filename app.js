@@ -181,15 +181,15 @@
   function pageHome() {
     const pop = POPULAR.slice(0, 6).map(id => INS[id]);
     app.innerHTML = `<section class="hero"><div class="container narrow center">
-        <h1 class="hero-title">Як це працює?</h1>
+        <h1 class="hero-title">Як? — Життєвий гід</h1>
         <p class="hero-sub">Просто про важливе в Україні</p>
         ${searchField('homeSearch', 'Що вам потрібно зробити?')}
         <p class="hint">Наприклад: <a href="#/search/комуналка">комуналка</a>, <a href="#/search/ФОП">ФОП</a>, <a href="#/search/паспорт">паспорт</a></p>
-        <div class="cats">${(() => { const t = CATS.map(c => `<a class="cat" href="#/c/${c.id}">${ic(c.icon)}<span>${esc(c.title)}</span></a>`).concat(HOME_SERVICES.filter(([id]) => INS[id]).map(([id, n, i]) => `<a class="cat" href="#/i/${id}">${ic(i)}<span>${esc(n)}</span></a>`)); const rows = []; for (let k = 0; k < t.length; k += 4) rows.push(`<div class="cats-row">${t.slice(k, k + 4).join('')}</div>`); return rows.join(''); })()}</div>
+        <div class="cats">${(() => { const t = CATS.map(c => `<a class="cat" href="#/c/${c.id}">${ic(c.icon)}<span>${esc(c.title)}</span></a>`).concat(HOME_SERVICES.filter(([id]) => INS[id]).map(([id, n, i]) => `<a class="cat" href="i/${id}/">${ic(i)}<span>${esc(n)}</span></a>`)); const rows = []; for (let k = 0; k < t.length; k += 4) rows.push(`<div class="cats-row">${t.slice(k, k + 4).join('')}</div>`); return rows.join(''); })()}</div>
       </div></section>
       <section class="container home-lists">
-        <div><h2 class="h2">Популярні запитання</h2><ul class="qlist">${POPULAR_Q.map(([q, id]) => `<li><a href="#/i/${id}">${ic('circle-help')}<span>${esc(q)}</span></a></li>`).join('')}</ul></div>
-        <div><h2 class="h2">Найпопулярніші інструкції</h2><ol class="toplist">${pop.map((x, i) => `<li><a href="#/i/${x.id}"><span class="rank">${i + 1}</span><span class="tl-main"><b>${esc(x.title)}</b><small>${esc(catById(x.cat).title)} · ${esc(x.time)}</small></span>${ic('chevron-right', 'chev')}</a></li>`).join('')}</ol></div>
+        <div><h2 class="h2">Популярні запитання</h2><ul class="qlist">${POPULAR_Q.map(([q, id]) => `<li><a href="i/${id}/">${ic('circle-help')}<span>${esc(q)}</span></a></li>`).join('')}</ul></div>
+        <div><h2 class="h2">Найпопулярніші інструкції</h2><ol class="toplist">${pop.map((x, i) => `<li><a href="i/${x.id}/"><span class="rank">${i + 1}</span><span class="tl-main"><b>${esc(x.title)}</b><small>${esc(catById(x.cat).title)} · ${esc(x.time)}</small></span>${ic('chevron-right', 'chev')}</a></li>`).join('')}</ol></div>
       </section>
       <section class="container home-blog"><div class="h2-row"><h2 class="h2">З блогу</h2><a href="blog/">Усі статті</a></div>
         <ul class="blog-grid">${BLOG.slice(0, 3).map(b => `<li><a class="post-card" href="blog/${b.slug}/"><span class="post-cat">${esc(b.cat)}</span><b>${esc(b.title)}</b><small>${b.min} хв читання</small></a></li>`).join('')}</ul></section>`;

@@ -150,7 +150,7 @@ def article_page(a):
 <nav class="crumbs" aria-label="Навігація"><ol><li><a href="../../">Головна</a><span class="sep">›</span></li><li><a href="../">Блог</a><span class="sep">›</span></li><li><span aria-current="page" title="{e(a["title"])}">{e(a["title"])}</span></li></ol></nav>
 <p class="post-cat">{e(a["cat"])}</p>
 <h1>{e(a["title"])}</h1>
-<p class="post-meta">Опубліковано: <time datetime="{a['date']}">{human(a['date'])}</time>{upd} · {a["min"]} хв читання</p>
+<p class="post-meta">Автор: <a href="../../about/">Редакція Як</a> · Опубліковано: <time datetime="{a['date']}">{human(a['date'])}</time>{upd} · {a["min"]} хв читання · <a href="../../editorial-policy/">Як ми перевіряємо</a></p>
 {lead_html}
 {short_html}
 {toc_html}
@@ -165,7 +165,7 @@ def article_page(a):
     ld = [{
         '@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': a['title'], 'description': a['desc'], 'inLanguage': 'uk',
         'datePublished': a['date'], 'dateModified': a['modified'], 'mainEntityOfPage': url,
-        'author': {'@type': 'Organization', 'name': 'Як? — Життєвий гід'}, 'publisher': {'@type': 'Organization', 'name': 'Як? — Життєвий гід'}
+        'author': {'@type': 'Organization', 'name': 'Редакція Як', 'url': SITE + 'about/'}, 'publisher': {'@type': 'Organization', 'name': 'Як? — Життєвий гід', 'url': SITE}
     }, {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Головна', 'item': SITE},

@@ -393,7 +393,7 @@ def ins_page(i):
 {crumbs([('Головна', ''), (cat['title'], f'c/{cat["id"]}/'), (ins['title'], '')], '../../')}
 <p class="post-cat">{e(cat["title"])}</p>
 <h1>{e(h1)}</h1>
-<p class="post-meta">Орієнтовний час: {e(ins["time"])} · Оновлено: {human(seo.get("updated", DATE))}</p>
+<p class="post-meta">Підготувала <a href="../../about/">Редакція Як</a> · Орієнтовний час: {e(ins["time"])} · Оновлено: {human(seo.get("updated", DATE))} · <a href="../../editorial-policy/">Як ми перевіряємо</a></p>
 <p class="post-lead">{e(ins["summary"])}</p>
 {'' if i == 'fop-group' or i in journey.INS_ED else cta('../../#/i/' + i, 'Персональна інструкція', 'Вкажіть місто та відповідь на кілька запитань, і ми підставимо кроки під вашу ситуацію.', 'Отримати персональну інструкцію')}
 {''.join(parts)}
