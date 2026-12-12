@@ -4,8 +4,8 @@
 "2026-12-07"
 ],
 "https://yak-guide.com/about/": [
-"3a44452b5488e3c8",
-"2026-12-12"
+"ff389b37afad1658",
+"2026-12-13"
 ],
 "https://yak-guide.com/blog/": [
 "e0759c7f44031831",
@@ -328,8 +328,8 @@
 "2026-12-12"
 ],
 "https://yak-guide.com/c/health/": [
-"6a203382d5e47bce",
-"2026-12-07"
+"a2a5170ebdb29550",
+"2026-12-13"
 ],
 "https://yak-guide.com/c/social/": [
 "1923fe9194706032",
@@ -580,8 +580,8 @@
 "2026-12-07"
 ],
 "https://yak-guide.com/glossary/dovilna-forma/": [
-"515f7ed950d4d1a9",
-"2026-12-07"
+"70a8e72b039e3824",
+"2026-12-13"
 ],
 "https://yak-guide.com/glossary/dovirenist/": [
 "3479427d6c213322",
@@ -608,8 +608,8 @@
 "2026-12-10"
 ],
 "https://yak-guide.com/glossary/malolitnia-dytyna/": [
-"1ca8770ac4f6a6fe",
-"2026-12-07"
+"f65a1f870218907e",
+"2026-12-13"
 ],
 "https://yak-guide.com/glossary/mistse-prozhyvannia/": [
 "4b79e9afcb06ff01",
@@ -704,12 +704,12 @@
 "2026-12-07"
 ],
 "https://yak-guide.com/i/": [
-"d6ad13e2c3ecb5ae",
-"2026-12-10"
+"1f154a95e7c6aa27",
+"2026-12-13"
 ],
 "https://yak-guide.com/i/ambulance/": [
-"cb3377d321b511c2",
-"2026-12-10"
+"ebc594afcb067ad1",
+"2026-12-13"
 ],
 "https://yak-guide.com/i/birth-benefit/": [
 "15cbf7bd126dafd1",
@@ -760,8 +760,8 @@
 "2026-12-12"
 ],
 "https://yak-guide.com/i/declaration/": [
-"c9b4b180aea3de95",
-"2026-12-12"
+"077e942413df7be8",
+"2026-12-13"
 ],
 "https://yak-guide.com/i/disability-assess/": [
 "41a2647e150f69d7",
@@ -771,9 +771,13 @@
 "078fed761a191be9",
 "2026-12-10"
 ],
+"https://yak-guide.com/i/e-recipe/": [
+"69445aa81a6bee39",
+"2026-12-13"
+],
 "https://yak-guide.com/i/family-doctor/": [
-"7136d79bd121f6db",
-"2026-12-10"
+"4fea70a99e4f34a8",
+"2026-12-13"
 ],
 "https://yak-guide.com/i/flat-buy/": [
 "3c46af022b382857",
@@ -808,8 +812,8 @@
 "2026-12-12"
 ],
 "https://yak-guide.com/i/free-care/": [
-"f66d3f6830726548",
-"2026-12-10"
+"946705a7cd16ca79",
+"2026-12-13"
 ],
 "https://yak-guide.com/i/funeral/": [
 "5f560102fc506ec9",
@@ -856,8 +860,8 @@
 "2026-12-10"
 ],
 "https://yak-guide.com/i/referral/": [
-"bf71ca46ea9c5c5e",
-"2026-12-10"
+"fcc1861e4f512d4a",
+"2026-12-13"
 ],
 "https://yak-guide.com/i/residence-reg/": [
 "9e5c73d438eee740",
@@ -866,6 +870,10 @@
 "https://yak-guide.com/i/school-enroll/": [
 "b30b8ba5b0bd0904",
 "2026-12-10"
+],
+"https://yak-guide.com/i/sick-leave/": [
+"8522ab2cb12d44bf",
+"2026-12-13"
 ],
 "https://yak-guide.com/i/social-payments/": [
 "1638cf9fb2efaa24",
