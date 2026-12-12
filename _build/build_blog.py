@@ -100,6 +100,8 @@ def render_blocks(blocks):
         elif k == 'note': out.append(f'<p class="callout">{e(v)}</p>')
     return '\n'.join(out), toc
 
+import calc_pages
+
 CAT_HUB = {'Комунальні послуги': ('utilities', 'Комунальні послуги'), 'ФОП і податки': ('fop', 'ФОП і податки'), 'Нерухомість': ('estate', 'Нерухомість'),
            'Документи': ('docs', 'Документи'), 'Сімʼя і життєві ситуації': ('family', 'Сім’я і життєві ситуації'), 'Здоровʼя': ('health', 'Здоров’я'), 'Авто': ('auto', 'Авто')}
 
@@ -143,8 +145,8 @@ def article_page(a):
     if svc:   # посилання на сторінки послуг (заповнює build_pages.py, коли адреси послуг уже відомі)
         int_html += '<h2 id="services">Державні послуги за темою</h2><ul class="related">' + ''.join(f'<li><a href="../../{u}">{e(t)}</a>' + (f'<small>{e(m)}</small>' if m else '') + '</li>' for t, u, m in svc) + '</ul>'
     hub = CAT_HUB.get(a['cat'])
-    if hub and hub[0] == 'fop':
-        int_html += '<p><a href="../../calculator/fop/">Калькулятор податків ФОП: порахувати ЄП, ЄСВ і військовий збір</a></p>'
+    if hub:
+        int_html += calc_pages.cat_links(hub[0])
     if hub:
         int_html += f'<p class="hub-links">Розділ гіду: <a href="../../c/{hub[0]}/">{e(hub[1])}: усі інструкції</a> · <a href="../">Усі статті блогу</a></p>'
     disc = a.get('disclaimer') or 'Матеріал має інформаційний характер, не є юридичною консультацією й може не враховувати останні зміни. Перед діями перевіряйте актуальну інформацію в офіційних джерелах.'

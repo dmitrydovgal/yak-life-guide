@@ -101,7 +101,7 @@ def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
     table += ''.join(f'<tr><th scope="row">Ліміт доходу за рік, {g} група</th><td>{money(y26["limits"][g])} грн</td><td>{money(y27["limits"][g])} грн</td></tr>' for g in '123')
     months = ''.join(f'<option value="{m}"{" selected" if m == 12 else ""}>{m}</option>' for m in range(1, 13))
     body = f'''<article class="container post">
-{crumbs([('Головна', ''), ('Калькулятор податків ФОП', '')], '../../')}
+{crumbs([('Головна', ''), ('Калькулятори', 'calculator/'), ('Податки ФОП', '')], '../../')}
 <p class="post-cat">ФОП і податки</p>
 <h1>Калькулятор податків ФОП на 2026 і 2027 роки</h1>
 <p class="post-lead">Порахуйте єдиний податок, військовий збір і ЄСВ для 1, 2 або 3 групи — за місяць і за рік.</p>
