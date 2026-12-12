@@ -33,6 +33,62 @@ FAQ = [
 ]
 
 
+CSS = """.calc{margin:24px 0 36px;border:1px solid var(--bd);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 8px 30px rgba(26,115,232,.09)}
+.calc-f{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:24px}
+.calc-f[hidden],.calc-f [hidden]{display:none}
+.calc-f .wide{grid-column:1/-1}
+.calc-l{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--lt);border:1px solid var(--bd);border-radius:12px}
+.seg label{flex:1;position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:9px 6px;border-radius:9px;font-weight:500;font-size:15px;color:var(--tx2);white-space:nowrap;transition:background .15s,color .15s}
+.seg input:checked+span{background:var(--bl);color:#fff;box-shadow:0 2px 8px rgba(26,115,232,.35)}
+.seg input:focus-visible+span{outline:2px solid var(--bl);outline-offset:2px}
+.calc-in{width:100%;box-sizing:border-box;font:inherit;height:50px;padding:0 14px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;color:var(--tx)}
+.calc-in:focus{outline:none;border-color:var(--bl);box-shadow:0 0 0 3px var(--blh)}
+.calc-in.big{font-size:22px;font-weight:600;height:58px}
+.calc-c{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.calc-c input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--bl);flex:none}
+.calc-note{margin:0;padding:10px 14px;background:#fef7e0;border-radius:10px;font-size:14px}
+.calc-out{border-top:1px solid var(--bd);background:var(--blh);padding:24px}
+.calc-out:empty{display:none}
+.calc-out p{margin:0}
+.calc-empty{text-align:center;color:var(--tx2);padding:8px 0}
+.calc-total{background:var(--bl);color:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end}
+.calc-total small{display:block;font-size:14px;opacity:.85}
+.calc-total b{display:block;font-size:38px;line-height:1.15;font-variant-numeric:tabular-nums}
+.calc-total .sec b{font-size:24px}
+.calc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.calc-card{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--c);border-radius:14px;padding:14px 16px}
+.calc-card small{display:block;color:var(--tx2);font-size:13px}
+.calc-card b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.calc-card span{font-size:13px;color:var(--tx2)}
+.calc-share{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px}
+.calc-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#e6f4ea;margin:10px 0}
+.calc-bar i{display:block;background:var(--c)}
+.calc-leg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:14px}
+.calc-leg b{font-variant-numeric:tabular-nums}
+.calc-warn{background:#fce8e6;border:1px solid #f5c6c2;border-radius:12px;padding:12px 16px;margin-bottom:12px!important;font-size:15px}
+@media(max-width:600px){.calc{border-radius:16px;margin-left:-4px;margin-right:-4px}.calc-f{grid-template-columns:1fr;padding:16px}.calc-out{padding:16px}.calc-cards{grid-template-columns:1fr}.calc-total b{font-size:32px}}"""
+
+
+def form_html(months):
+    return """<section class="calc" aria-label="Калькулятор">
+<form id="fop-form" class="calc-f" hidden>
+<fieldset style="border:0;padding:0;margin:0"><legend class="calc-l">Рік</legend><div class="seg"><label><input type="radio" name="year" value="2026" checked><span>2026</span></label><label><input type="radio" name="year" value="2027"><span>2027</span></label></div></fieldset>
+<fieldset style="border:0;padding:0;margin:0"><legend class="calc-l">Група</legend><div class="seg"><label><input type="radio" name="group" value="1"><span>1 група</span></label><label><input type="radio" name="group" value="2"><span>2 група</span></label><label><input type="radio" name="group" value="3" checked><span>3 група</span></label></div></fieldset>
+<p class="calc-note wide" id="fop-year-note"></p>
+<label class="wide"><span class="calc-l">Дохід за рік, грн</span><input class="calc-in big" type="text" name="income" inputmode="decimal" placeholder="наприклад, 600 000" autocomplete="off"></label>
+<label><span class="calc-l">Місяців роботи ФОП у цьому році</span><select class="calc-in" name="months">__MONTHS__</select></label>
+<label id="fop-rate-row"><span class="calc-l">Ставка ЄП у вашій громаді, грн/міс.</span><input class="calc-in" type="text" name="rate" inputmode="decimal" autocomplete="off"></label>
+<label id="fop-vat-row" class="calc-c wide"><input type="checkbox" name="vat">Я платник ПДВ (ставка 3% замість 5%)</label>
+<label class="calc-c wide"><input type="checkbox" name="noesv">Не враховувати ЄСВ: маю законну підставу для звільнення (див. питання нижче)</label>
+</form>
+<div id="fop-out" class="calc-out" aria-live="polite"></div>
+</section>
+""".replace('__MONTHS__', months)
+
+
 def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
     url = f'{SITE}calculator/fop/'
     data = json.dumps({'years': YEARS}, ensure_ascii=False).replace('</', '<\\/')
@@ -49,20 +105,9 @@ def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
 <p class="post-cat">ФОП і податки</p>
 <h1>Калькулятор податків ФОП на 2026 і 2027 роки</h1>
 <p class="post-lead">Порахуйте єдиний податок, військовий збір і ЄСВ для 1, 2 або 3 групи — за місяць і за рік.</p>
-<style>.fop-f{{display:grid;gap:14px;margin:20px 0}}.fop-f label{{display:grid;gap:6px;font-weight:500}}.fop-f select,.fop-f input[type=text]{{font:inherit;height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:#fff;max-width:340px}}.fop-f label.fop-c{{display:flex;gap:10px;align-items:flex-start;font-weight:400}}.fop-f .fop-c input{{width:18px;height:18px;margin-top:3px;accent-color:var(--bl)}}.fop-f [hidden]{{display:none}}</style>
+<style>{CSS}</style>
 <noscript><p class="callout">Щоб порахувати свої платежі, увімкніть JavaScript. Ставки наведено в таблиці нижче.</p></noscript>
-<form id="fop-form" class="fop-f" hidden>
-<label>Рік<select name="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
-<p class="muted" id="fop-year-note"></p>
-<label>Група<select name="group"><option value="1">1 група</option><option value="2">2 група</option><option value="3" selected>3 група</option></select></label>
-<label>Дохід за рік, грн<input type="text" name="income" inputmode="decimal" placeholder="наприклад, 600000" autocomplete="off"></label>
-<label>Скільки місяців працює ФОП у цьому році<select name="months">{months}</select></label>
-<label id="fop-rate-row">Ставка єдиного податку у вашій громаді, грн на місяць<input type="text" name="rate" inputmode="decimal" autocomplete="off"></label>
-<label id="fop-vat-row" class="fop-c"><input type="checkbox" name="vat">Я платник ПДВ (ставка 3% замість 5%)</label>
-<label class="fop-c"><input type="checkbox" name="noesv">Не враховувати ЄСВ: маю законну підставу для звільнення (див. питання нижче)</label>
-</form>
-<div id="fop-out" aria-live="polite"></div>
-<h2>Ставки та ліміти ФОП</h2>
+{form_html(months)}<h2>Ставки та ліміти ФОП</h2>
 <div class="cmp-wrap"><table class="cmp"><thead><tr><th>Показник</th><th>2026</th><th>2027</th></tr></thead><tbody>{table}</tbody></table></div>
 <p class="muted">{e(y27['note'])}</p>
 <h2>Як рахує калькулятор</h2>

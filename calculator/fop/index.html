@@ -56,19 +56,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="post-cat">ФОП і податки</p>
 <h1>Калькулятор податків ФОП на 2026 і 2027 роки</h1>
 <p class="post-lead">Порахуйте єдиний податок, військовий збір і ЄСВ для 1, 2 або 3 групи — за місяць і за рік.</p>
-<style>.fop-f{display:grid;gap:14px;margin:20px 0}.fop-f label{display:grid;gap:6px;font-weight:500}.fop-f select,.fop-f input[type=text]{font:inherit;height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:#fff;max-width:340px}.fop-f label.fop-c{display:flex;gap:10px;align-items:flex-start;font-weight:400}.fop-f .fop-c input{width:18px;height:18px;margin-top:3px;accent-color:var(--bl)}.fop-f [hidden]{display:none}</style>
+<style>.calc{margin:24px 0 36px;border:1px solid var(--bd);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 8px 30px rgba(26,115,232,.09)}
+.calc-f{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:24px}
+.calc-f[hidden],.calc-f [hidden]{display:none}
+.calc-f .wide{grid-column:1/-1}
+.calc-l{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--lt);border:1px solid var(--bd);border-radius:12px}
+.seg label{flex:1;position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:9px 6px;border-radius:9px;font-weight:500;font-size:15px;color:var(--tx2);white-space:nowrap;transition:background .15s,color .15s}
+.seg input:checked+span{background:var(--bl);color:#fff;box-shadow:0 2px 8px rgba(26,115,232,.35)}
+.seg input:focus-visible+span{outline:2px solid var(--bl);outline-offset:2px}
+.calc-in{width:100%;box-sizing:border-box;font:inherit;height:50px;padding:0 14px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;color:var(--tx)}
+.calc-in:focus{outline:none;border-color:var(--bl);box-shadow:0 0 0 3px var(--blh)}
+.calc-in.big{font-size:22px;font-weight:600;height:58px}
+.calc-c{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.calc-c input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--bl);flex:none}
+.calc-note{margin:0;padding:10px 14px;background:#fef7e0;border-radius:10px;font-size:14px}
+.calc-out{border-top:1px solid var(--bd);background:var(--blh);padding:24px}
+.calc-out:empty{display:none}
+.calc-out p{margin:0}
+.calc-empty{text-align:center;color:var(--tx2);padding:8px 0}
+.calc-total{background:var(--bl);color:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end}
+.calc-total small{display:block;font-size:14px;opacity:.85}
+.calc-total b{display:block;font-size:38px;line-height:1.15;font-variant-numeric:tabular-nums}
+.calc-total .sec b{font-size:24px}
+.calc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.calc-card{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--c);border-radius:14px;padding:14px 16px}
+.calc-card small{display:block;color:var(--tx2);font-size:13px}
+.calc-card b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.calc-card span{font-size:13px;color:var(--tx2)}
+.calc-share{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px}
+.calc-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#e6f4ea;margin:10px 0}
+.calc-bar i{display:block;background:var(--c)}
+.calc-leg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:14px}
+.calc-leg b{font-variant-numeric:tabular-nums}
+.calc-warn{background:#fce8e6;border:1px solid #f5c6c2;border-radius:12px;padding:12px 16px;margin-bottom:12px!important;font-size:15px}
+@media(max-width:600px){.calc{border-radius:16px;margin-left:-4px;margin-right:-4px}.calc-f{grid-template-columns:1fr;padding:16px}.calc-out{padding:16px}.calc-cards{grid-template-columns:1fr}.calc-total b{font-size:32px}}</style>
 <noscript><p class="callout">Щоб порахувати свої платежі, увімкніть JavaScript. Ставки наведено в таблиці нижче.</p></noscript>
-<form id="fop-form" class="fop-f" hidden>
-<label>Рік<select name="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>
-<p class="muted" id="fop-year-note"></p>
-<label>Група<select name="group"><option value="1">1 група</option><option value="2">2 група</option><option value="3" selected>3 група</option></select></label>
-<label>Дохід за рік, грн<input type="text" name="income" inputmode="decimal" placeholder="наприклад, 600000" autocomplete="off"></label>
-<label>Скільки місяців працює ФОП у цьому році<select name="months"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option></select></label>
-<label id="fop-rate-row">Ставка єдиного податку у вашій громаді, грн на місяць<input type="text" name="rate" inputmode="decimal" autocomplete="off"></label>
-<label id="fop-vat-row" class="fop-c"><input type="checkbox" name="vat">Я платник ПДВ (ставка 3% замість 5%)</label>
-<label class="fop-c"><input type="checkbox" name="noesv">Не враховувати ЄСВ: маю законну підставу для звільнення (див. питання нижче)</label>
+<section class="calc" aria-label="Калькулятор">
+<form id="fop-form" class="calc-f" hidden>
+<fieldset style="border:0;padding:0;margin:0"><legend class="calc-l">Рік</legend><div class="seg"><label><input type="radio" name="year" value="2026" checked><span>2026</span></label><label><input type="radio" name="year" value="2027"><span>2027</span></label></div></fieldset>
+<fieldset style="border:0;padding:0;margin:0"><legend class="calc-l">Група</legend><div class="seg"><label><input type="radio" name="group" value="1"><span>1 група</span></label><label><input type="radio" name="group" value="2"><span>2 група</span></label><label><input type="radio" name="group" value="3" checked><span>3 група</span></label></div></fieldset>
+<p class="calc-note wide" id="fop-year-note"></p>
+<label class="wide"><span class="calc-l">Дохід за рік, грн</span><input class="calc-in big" type="text" name="income" inputmode="decimal" placeholder="наприклад, 600 000" autocomplete="off"></label>
+<label><span class="calc-l">Місяців роботи ФОП у цьому році</span><select class="calc-in" name="months"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option></select></label>
+<label id="fop-rate-row"><span class="calc-l">Ставка ЄП у вашій громаді, грн/міс.</span><input class="calc-in" type="text" name="rate" inputmode="decimal" autocomplete="off"></label>
+<label id="fop-vat-row" class="calc-c wide"><input type="checkbox" name="vat">Я платник ПДВ (ставка 3% замість 5%)</label>
+<label class="calc-c wide"><input type="checkbox" name="noesv">Не враховувати ЄСВ: маю законну підставу для звільнення (див. питання нижче)</label>
 </form>
-<div id="fop-out" aria-live="polite"></div>
+<div id="fop-out" class="calc-out" aria-live="polite"></div>
+</section>
 <h2>Ставки та ліміти ФОП</h2>
 <div class="cmp-wrap"><table class="cmp"><thead><tr><th>Показник</th><th>2026</th><th>2027</th></tr></thead><tbody><tr><th scope="row">Єдиний податок, 1 група (максимум за місяць)</th><td>332,80 грн</td><td>369,10 грн</td></tr><tr><th scope="row">Єдиний податок, 2 група (максимум за місяць)</th><td>1 729,40 грн</td><td>1 909,20 грн</td></tr><tr><th scope="row">Військовий збір, 1 і 2 групи (за місяць)</th><td>864,70 грн</td><td>954,60 грн</td></tr><tr><th scope="row">Мінімальний ЄСВ (за місяць)</th><td>1 902,34 грн</td><td>2 100,12 грн</td></tr><tr><th scope="row">Ліміт доходу за рік, 1 група</th><td>1 444 049 грн</td><td>1 594 182 грн</td></tr><tr><th scope="row">Ліміт доходу за рік, 2 група</th><td>7 211 598 грн</td><td>7 961 364 грн</td></tr><tr><th scope="row">Ліміт доходу за рік, 3 група</th><td>10 091 049 грн</td><td>11 140 182 грн</td></tr></tbody></table></div>
 <p class="muted">Суми на 2027 рік — за бюджетом, який Верховна Рада ухвалила 10 грудня 2026 року. Перевірте, що закон підписано й опубліковано.</p>
@@ -86,37 +124,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var grn = function (x) { return (Math.round(x * 100) / 100).toLocaleString('uk-UA', { maximumFractionDigits: 2 }) + ' грн'; };
   var num = function (el) { var v = parseFloat(String(el.value).replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v >= 0 ? v : NaN; };
   function calc() {
-    var y = D.years[f.year.value], g = f.group.value, months = parseInt(f.months.value, 10);
-    var income = num(f.income), isG3 = g === '3';
+    var y = D.years[f.elements.year.value], g = f.elements.group.value, months = parseInt(f.elements.months.value, 10);
+    var income = num(f.elements.income), isG3 = g === '3';
     document.getElementById('fop-rate-row').hidden = isG3;
     document.getElementById('fop-vat-row').hidden = !isG3;
     var yn = document.getElementById('fop-year-note'); yn.textContent = y.note; yn.hidden = !y.note;
     var max = g === '1' ? y.g1 : y.g2;
-    f.rate.placeholder = 'максимум ' + grn(max);
-    if (isG3 && isNaN(income)) { out.innerHTML = '<p class="muted">Введіть дохід за рік — для 3 групи податок залежить від нього.</p>'; return; }
+    f.elements.rate.placeholder = 'максимум ' + grn(max);
+    if (isG3 && isNaN(income)) { out.innerHTML = '<p class="calc-empty">Введіть дохід за рік — і тут з’явиться розрахунок.</p>'; return; }
     var limit = y.limits[g], over = isNaN(income) ? 0 : Math.max(0, income - limit);
     var tax, mil, note = '';
     if (isG3) {
-      var rate = f.vat.checked ? 0.03 : 0.05;
+      var rate = f.elements.vat.checked ? 0.03 : 0.05;
       tax = (income - over) * rate + over * 0.15;
       mil = income * 0.01;
     } else {
-      var own = num(f.rate);
+      var own = num(f.elements.rate);
       var monthly = isNaN(own) ? max : Math.min(own, max);
       if (!isNaN(own) && own > max) note = 'Ставка не може перевищувати ' + grn(max) + ', тому взято максимум.';
       tax = monthly * months + over * 0.15;
       mil = y.mil * months;
     }
-    var esv = f.noesv.checked ? 0 : y.esv * months;
+    var esv = f.elements.noesv.checked ? 0 : y.esv * months;
     var total = tax + mil + esv;
-    var row = function (t, v) { return '<tr><th scope="row">' + t + '</th><td>' + grn(v) + '</td><td>' + grn(v / months) + '</td></tr>'; };
+    var parts = [['Єдиний податок', tax, '#1a73e8'], ['Військовий збір', mil, '#f29900'], ['ЄСВ за себе', esv, '#9334e6']];
     var html = '';
-    if (over > 0) html += '<p class="callout"><b>Дохід перевищує ліміт ' + g + ' групи (' + grn(limit) + ') на ' + grn(over) + '.</b> На суму перевищення враховано ставку 15%. Перевірте, чи не доведеться змінити групу або систему оподаткування.</p>';
-    if (note) html += '<p class="muted">' + note + '</p>';
-    html += '<div class="cmp-wrap"><table class="cmp"><thead><tr><th>Платіж</th><th>За ' + months + ' міс.</th><th>У середньому на місяць</th></tr></thead><tbody>' +
-      row('Єдиний податок', tax) + row('Військовий збір', mil) + row('ЄСВ за себе', esv) +
-      '<tr class="best"><th scope="row">Разом</th><td><b>' + grn(total) + '</b></td><td><b>' + grn(total / months) + '</b></td></tr></tbody></table></div>';
-    if (!isNaN(income) && income > 0) html += '<p>Обов’язкові платежі — ' + (total * 100 / income).toLocaleString('uk-UA', { maximumFractionDigits: 1 }) + '% доходу. Після них залишається ' + grn(income - total) + ' (без урахування інших витрат і податків за працівників).</p>';
+    if (over > 0) html += '<p class="calc-warn"><b>Дохід перевищує ліміт ' + g + ' групи (' + grn(limit) + ') на ' + grn(over) + '.</b> На суму перевищення враховано ставку 15%. Перевірте, чи не доведеться змінити групу або систему оподаткування.</p>';
+    if (note) html += '<p class="calc-warn">' + note + '</p>';
+    html += '<div class="calc-total"><div><small>Обов’язкові платежі на місяць</small><b>' + grn(total / months) + '</b></div>' +
+      '<div class="sec"><small>Разом за ' + months + ' міс.</small><b>' + grn(total) + '</b></div></div>';
+    html += '<div class="calc-cards">' + parts.map(function (p) {
+      return '<div class="calc-card" style="--c:' + p[2] + '"><small>' + p[0] + '</small><b>' + grn(p[1]) + '</b><span>' + grn(p[1] / months) + ' на місяць</span></div>';
+    }).join('') + '</div>';
+    if (!isNaN(income) && income > 0) {
+      var pct = function (v) { return Math.min(100, v * 100 / income); };
+      html += '<div class="calc-share"><div class="calc-leg"><span>Платежі: <b>' + (total * 100 / income).toLocaleString('uk-UA', { maximumFractionDigits: 1 }) + '% доходу</b></span>' +
+        '<span>' + (income >= total ? 'Залишається: <b>' + grn(income - total) + '</b>' : 'Платежі більші за дохід на <b>' + grn(total - income) + '</b>') + '</span></div>' +
+        '<div class="calc-bar" aria-hidden="true">' + parts.map(function (p) { return '<i style="--c:' + p[2] + ';width:' + pct(p[1]) + '%"></i>'; }).join('') + '</div>' +
+        '<div class="calc-leg"><span>Використано ліміту доходу групи: <b>' + Math.round(income * 100 / limit) + '%</b></span><span>Без урахування інших витрат і податків за працівників</span></div></div>';
+    }
     out.innerHTML = html;
   }
   f.addEventListener('input', calc);
