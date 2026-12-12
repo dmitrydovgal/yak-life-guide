@@ -415,6 +415,7 @@ for cid, c in CATS.items():
     body = f'''<div class="container post">{crumbs([('Головна', ''), (c['title'], '')], '../../')}
 <h1>{e(c["title"])}: покрокові інструкції</h1><p class="post-lead">{e(c["desc"])}</p>
 {''.join(f'<p>{e(x)}</p>' for x in seo_texts.CAT_INTRO.get(cid, []))}
+{'<p><a class="btn primary" href="../../calculator/fop/">Калькулятор податків ФОП</a></p>' if cid == 'fop' else ''}
 <h2>Інструкції в розділі</h2>
 <ul class="related">{''.join(f'<li><a href="../../i/{k}/">{e(INS[k]["title"])}</a><small>{e(INS[k]["time"])}</small></li>' for k in items)}</ul>
 {blog_block(cid, '../../')}
@@ -707,6 +708,9 @@ _nd, _nt = sections.build()
 _nl = local_section.build()
 print(f'local services: {_nl}')
 print(f'documents: {_nd} pages; glossary: {_nt} terms')
+import fop_calc
+fop_calc.build(page=page, write=write, e=e, SITE=SITE, crumbs=crumbs, ld_script=ld_script, bc_ld=bc_ld, URLS=URLS)
+
 seen = []; [seen.append(u) for u in URLS if u not in seen]
 
 # lastmod для кожної адреси: дата останньої зміни вмісту сторінки (хеш без рядків «Оновлено/сформовано»).
