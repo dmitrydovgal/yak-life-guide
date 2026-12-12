@@ -93,6 +93,7 @@ def render_blocks(blocks):
             i = slugify_h(v); toc.append((i, v)); out.append(f'<h2 id="{i}">{e(v)}</h2>')
         elif k == 'h3': out.append(f'<h3>{e(v)}</h3>')
         elif k == 'p': out.append(f'<p>{e(v)}</p>')
+        elif k == 'html': out.append(f'<p>{v}</p>')   # довірений HTML з посиланнями, без екранування
         elif k == 'link': out.append(f'<p>{e(v)} <a href="{blk[2]}" target="_blank" rel="noopener noreferrer">{e(blk[2])}</a></p>')
         elif k == 'ul': out.append('<ul>' + ''.join(f'<li>{e(x)}</li>' for x in v) + '</ul>')
         elif k == 'ol': out.append('<ol>' + ''.join(f'<li>{e(x)}</li>' for x in v) + '</ol>')
