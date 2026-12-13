@@ -90,6 +90,9 @@ def form_html(months):
 
 
 def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
+    from calc_seo import FOP as S
+    from calc_pages import web_app
+    faq = FAQ + S['faq']
     url = f'{SITE}calculator/fop/'
     data = json.dumps({'years': YEARS}, ensure_ascii=False).replace('</', '<\\/')
     with open(os.path.join(os.path.dirname(__file__), 'fop_calc.js'), encoding='utf-8') as fh:
@@ -103,16 +106,17 @@ def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
     body = f'''<article class="container post">
 {crumbs([('Головна', ''), ('Калькулятори', 'calculator/'), ('Податки ФОП', '')], '../../')}
 <p class="post-cat">ФОП і податки</p>
-<h1>Калькулятор податків ФОП на 2026 і 2027 роки</h1>
-<p class="post-lead">Порахуйте єдиний податок, військовий збір і ЄСВ для 1, 2 або 3 групи — за місяць і за рік.</p>
+<h1>{e(S['h1'])}</h1>
+<p class="post-lead">{e(S['lead'])}</p>
 <style>{CSS}</style>
 <noscript><p class="callout">Щоб порахувати свої платежі, увімкніть JavaScript. Ставки наведено в таблиці нижче.</p></noscript>
-{form_html(months)}<h2>Ставки та ліміти ФОП</h2>
+{form_html(months)}{S['body']}
+<h2>Ставки та ліміти ФОП на 2026 і 2027 роки</h2>
 <div class="cmp-wrap"><table class="cmp"><thead><tr><th>Показник</th><th>2026</th><th>2027</th></tr></thead><tbody>{table}</tbody></table></div>
 <p class="muted">{e(y27['note'])}</p>
 <h2>Як рахує калькулятор</h2>
 <ul><li>1 і 2 групи: фіксований єдиний податок і військовий збір за кожен місяць роботи, плюс ЄСВ.</li><li>3 група: 5% доходу (3% для платників ПДВ), 1% доходу військового збору, плюс ЄСВ.</li><li>Дохід понад ліміт групи оподатковується єдиним податком за ставкою 15%.</li><li>ЄСВ береться в мінімальному розмірі. ПДВ, податки за працівників та інші платежі не враховано.</li></ul>
-<h2>Часті запитання</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}
+<h2>Часті запитання</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)}
 <h2>Читайте також</h2><ul class="related"><li><a href="../../i/fop-group/">Як обрати групу ФОП</a></li><li><a href="../../i/fop-taxes/">Як сплатити податки ФОП</a></li><li><a href="../../i/fop-open/">Як відкрити ФОП</a></li><li><a href="../../blog/yaku-hrupu-fop-obraty/">Яку групу ФОП обрати</a></li></ul>
 <h2>Офіційні джерела</h2><ul>{''.join(f'<li><a href="{u}" target="_blank" rel="noopener noreferrer">{e(t)}</a></li>' for t, u in SOURCES)}</ul>
 <p class="muted">Дані перевірено {CHECKED}. Розрахунок орієнтовний і не замінює консультацію податкового фахівця.</p>
@@ -121,8 +125,8 @@ def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
 {js}</script>
 </article>'''
     ld = [bc_ld([('Головна', SITE), ('Калькулятор податків ФОП', url)]),
-          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}]
-    write('calculator/fop/index.html', page(2, 'Калькулятор податків ФОП 2026–2027: ЄП, ЄСВ, ВЗ | Як?',
-          'Калькулятор ФОП: єдиний податок, військовий збір і ЄСВ для 1, 2 та 3 групи на 2026 і 2027 роки. Ліміти доходу, ставки та офіційні джерела.',
+          {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}, web_app(S['h1'], url, S['desc'])]
+    write('calculator/fop/index.html', page(2, S['title'],
+          S['desc'],
           url, body, ld_script(ld), 'website', 'topics'))
     URLS.append(url)

@@ -6,6 +6,12 @@
 """
 import json, os
 from fop_calc import CSS
+from calc_seo import SEO
+
+
+def web_app(name, url, desc):
+    return {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': name, 'url': url, 'description': desc, 'inLanguage': 'uk',
+            'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Web', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'UAH'}}
 
 CHECKED = '13 грудня 2026'
 BLUE, ORANGE, PURPLE, GREEN, RED = '#1a73e8', '#f29900', '#9334e6', '#1e8e3e', '#d93025'
@@ -373,6 +379,8 @@ def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
         core = fh.read()
     cards = [FOP_CARD] + [(c['slug'],) + c['card'] for c in CALCS]
     for c in CALCS:
+        s = SEO[c['slug']]
+        c = dict(c, title=s['title'], h1=s['h1'], desc=s['desc'], lead=s['lead'], faq=c['faq'] + s['faq'], sources=c['sources'] + s.get('sources', []), body=s['body'])
         url = f'{SITE}calculator/{c["slug"]}/'
         data = json.dumps(c['data'], ensure_ascii=False).replace('</', '<\\/')
         others = ''.join(f'<li><a href="../{s}/">Калькулятор: {e(t)}</a></li>' for s, t, _ in cards if s != c['slug'])
@@ -389,6 +397,7 @@ def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
 </form>
 <div id="calc-out" class="calc-out" aria-live="polite"></div>
 </section>
+{c['body']}
 <h2>Як рахує калькулятор</h2><ul>{''.join(f'<li>{e(x)}</li>' for x in c['how'])}</ul>
 <h2>Часті запитання</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c['faq'])}
 <h2>Читайте також</h2><ul class="related">{''.join(f'<li><a href="../../{u}">{e(t)}</a></li>' for t, u in c['links'])}</ul>
@@ -400,7 +409,8 @@ def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
 {core}</script>
 </article>'''
         ld = [bc_ld([('Головна', SITE), ('Калькулятори', SITE + 'calculator/'), (c['card'][0], url)]),
-              {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in c['faq']]}]
+              {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in c['faq']]},
+              web_app(c['h1'], url, c['desc'])]
         write(f'calculator/{c["slug"]}/index.html', page(2, c['title'], c['desc'], url, body, ld_script(ld), 'website', 'topics'))
         URLS.append(url)
 
@@ -408,12 +418,12 @@ def build(page, write, e, SITE, crumbs, ld_script, bc_ld, URLS):
     items = ''.join(f'<li><a href="{s}/"><b>{e(t)}</b><span>{e(d)}</span></a></li>' for s, t, d in cards)
     body = f'''<article class="container post">
 {crumbs([('Головна', ''), ('Калькулятори', '')], '../')}
-<h1>Калькулятори</h1>
+<h1>Онлайн-калькулятори: як порахувати податки, зарплату та виплати</h1>
 <p class="post-lead">Зарплата, податки, виплати та платежі — порахуйте за хвилину.</p>
 <style>{EXTRA_CSS}</style>
 <ul class="calc-list">{items}</ul>
 </article>'''
-    write('calculator/index.html', page(1, 'Калькулятори: зарплата, податки, виплати, комуналка | Як?',
-          'Онлайн-калькулятори: зарплата на руки, податки ФОП, переоформлення авто, виплати при народженні дитини, допомога ВПО та комунальні платежі.',
+    write('calculator/index.html', page(1, 'Онлайн-калькулятори 2026: зарплата, ФОП, виплати, комуналка | Як?',
+          'Онлайн-калькулятори України 2026: зарплата на руки, податки ФОП, переоформлення авто, виплати при народженні дитини, допомога ВПО та комунальні платежі.',
           url, body, ld_script([bc_ld([('Головна', SITE), ('Калькулятори', url)])]), 'website', 'topics'))
     URLS.append(url)
