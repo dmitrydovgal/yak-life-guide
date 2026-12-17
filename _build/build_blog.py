@@ -79,7 +79,7 @@ def page(depth, title, desc, canonical, body, extra_head='', og_type='website', 
 <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">{menu}</button>
 </div></header>
 <main>{body}</main>
-<footer class="footer"><div class="container foot-row"><span>Як? — незалежний інформаційний гід, не державний портал. Матеріали не є юридичною консультацією.</span><span class="foot-links"><a href="{r}blog/" >Блог</a><a href="{r}calculator/">Калькулятори</a><a href="{r}i/">Усі теми</a><a href="{r}e/">Життєві події</a><a href="{r}documents/">Документи</a><a href="{r}glossary/">Глосарій</a><a href="{r}local/">Місцеві сервіси</a><a href="{r}popular/">Популярні питання</a><a href="{r}about/">Про проєкт</a><a href="{r}team/">Наша команда</a><a href="{r}contacts/">Контакти</a><a href="{r}editorial-policy/">Редакційна політика</a>{"" if "/s/" in canonical else f'<a href="{r}privacy/">Конфіденційність</a>'}</span></div></footer>
+<footer class="footer"><div class="container foot-row"><span>Як? — незалежний інформаційний гід, не державний портал. Матеріали не є юридичною консультацією.</span><span class="foot-links"><a href="{r}blog/" >Блог</a><a href="{r}i/">Усі теми</a><a href="{r}e/">Життєві події</a><a href="{r}documents/">Документи</a><a href="{r}glossary/">Глосарій</a><a href="{r}local/">Місцеві сервіси</a><a href="{r}popular/">Популярні питання</a><a href="{r}about/">Про проєкт</a><a href="{r}team/">Наша команда</a><a href="{r}contacts/">Контакти</a><a href="{r}editorial-policy/">Редакційна політика</a>{"" if "/s/" in canonical else f'<a href="{r}privacy/">Конфіденційність</a>'}</span></div></footer>
 <script>document.getElementById('burger').onclick=function(){{var h=document.getElementById('header'),o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)}}</script>
 </body>
 </html>
@@ -93,14 +93,11 @@ def render_blocks(blocks):
             i = slugify_h(v); toc.append((i, v)); out.append(f'<h2 id="{i}">{e(v)}</h2>')
         elif k == 'h3': out.append(f'<h3>{e(v)}</h3>')
         elif k == 'p': out.append(f'<p>{e(v)}</p>')
-        elif k == 'html': out.append(f'<p>{v}</p>')   # довірений HTML з посиланнями, без екранування
         elif k == 'link': out.append(f'<p>{e(v)} <a href="{blk[2]}" target="_blank" rel="noopener noreferrer">{e(blk[2])}</a></p>')
         elif k == 'ul': out.append('<ul>' + ''.join(f'<li>{e(x)}</li>' for x in v) + '</ul>')
         elif k == 'ol': out.append('<ol>' + ''.join(f'<li>{e(x)}</li>' for x in v) + '</ol>')
         elif k == 'note': out.append(f'<p class="callout">{e(v)}</p>')
     return '\n'.join(out), toc
-
-import calc_pages
 
 CAT_HUB = {'Комунальні послуги': ('utilities', 'Комунальні послуги'), 'ФОП і податки': ('fop', 'ФОП і податки'), 'Нерухомість': ('estate', 'Нерухомість'),
            'Документи': ('docs', 'Документи'), 'Сімʼя і життєві ситуації': ('family', 'Сім’я і життєві ситуації'), 'Здоровʼя': ('health', 'Здоров’я'), 'Авто': ('auto', 'Авто')}
@@ -145,8 +142,6 @@ def article_page(a):
     if svc:   # посилання на сторінки послуг (заповнює build_pages.py, коли адреси послуг уже відомі)
         int_html += '<h2 id="services">Державні послуги за темою</h2><ul class="related">' + ''.join(f'<li><a href="../../{u}">{e(t)}</a>' + (f'<small>{e(m)}</small>' if m else '') + '</li>' for t, u, m in svc) + '</ul>'
     hub = CAT_HUB.get(a['cat'])
-    if hub:
-        int_html += calc_pages.cat_links(hub[0])
     if hub:
         int_html += f'<p class="hub-links">Розділ гіду: <a href="../../c/{hub[0]}/">{e(hub[1])}: усі інструкції</a> · <a href="../">Усі статті блогу</a></p>'
     disc = a.get('disclaimer') or 'Матеріал має інформаційний характер, не є юридичною консультацією й може не враховувати останні зміни. Перед діями перевіряйте актуальну інформацію в офіційних джерелах.'

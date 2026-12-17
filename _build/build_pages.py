@@ -23,8 +23,6 @@ def cut(t, n):
     c = t[:n]; k = max(c.rfind('. '), c.rfind('; '), c.rfind(', '), c.rfind(' '))
     return (c[:k] if k > n * .55 else c).rstrip(' ,;.:') + '…'
 
-import calc_pages
-
 def crumbs(items, r):
     out = []
     for i, (t, h) in enumerate(items):
@@ -282,7 +280,6 @@ def service_page(sid):
 import sections   # розділи «Документи» і «Глосарій» (дані: docs_db.py, glossary.py)
 sections.init(page=page, write=write, e=e, SITE=SITE, crumbs=crumbs, bc_ld=bc_ld, ld_script=ld_script, cut=cut,
               svc_url=svc_url, svc_title=svc_title, REG=REG, FOOT=FOOT, URLS=URLS)
-calc_pages.build(page=page, write=write, e=e, SITE=SITE, crumbs=crumbs, ld_script=ld_script, bc_ld=bc_ld, URLS=URLS)
 import local_section   # розділ «Місцеві сервіси» (дані: local_services.py)
 local_section.init(page=page, write=write, e=e, SITE=SITE, crumbs=crumbs, bc_ld=bc_ld, ld_script=ld_script, cut=cut,
                    URLS=URLS, search_box=sections._search_box)
@@ -360,7 +357,6 @@ def ins_page(i):
         parts.append('<h2>Приват24: покрокова інструкція</h2>' + steps_ol([split(x) for x in sv['privat24']['steps']]))
         parts.append('<h2>Часті запитання</h2>' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in X['KOM_FAQ']))
         parts.append('<p>Докладніше: <a href="../../blog/yak-oplatyty-komunalku-online/">Як оплатити комуналку онлайн в Україні у 2026 році</a>.</p>')
-        parts.append('<p><a class="btn primary" href="../../calculator/utilities/">Порахувати комунальні платежі</a></p>')
     elif i in journey.INS_ED:
         ed = journey.INS_ED[i]
         jd = {'type': 'ed-page', 'id': i, 'name': ins['title'], 'ed': ed, 'questions': []}
@@ -419,7 +415,6 @@ for cid, c in CATS.items():
     body = f'''<div class="container post">{crumbs([('Головна', ''), (c['title'], '')], '../../')}
 <h1>{e(c["title"])}: покрокові інструкції</h1><p class="post-lead">{e(c["desc"])}</p>
 {''.join(f'<p>{e(x)}</p>' for x in seo_texts.CAT_INTRO.get(cid, []))}
-{calc_pages.cat_links(cid)}
 <h2>Інструкції в розділі</h2>
 <ul class="related">{''.join(f'<li><a href="../../i/{k}/">{e(INS[k]["title"])}</a><small>{e(INS[k]["time"])}</small></li>' for k in items)}</ul>
 {blog_block(cid, '../../')}
@@ -712,9 +707,6 @@ _nd, _nt = sections.build()
 _nl = local_section.build()
 print(f'local services: {_nl}')
 print(f'documents: {_nd} pages; glossary: {_nt} terms')
-import fop_calc
-fop_calc.build(page=page, write=write, e=e, SITE=SITE, crumbs=crumbs, ld_script=ld_script, bc_ld=bc_ld, URLS=URLS)
-
 seen = []; [seen.append(u) for u in URLS if u not in seen]
 
 # lastmod для кожної адреси: дата останньої зміни вмісту сторінки (хеш без рядків «Оновлено/сформовано»).

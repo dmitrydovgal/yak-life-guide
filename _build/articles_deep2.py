@@ -179,8 +179,7 @@ DEEP2['reyestratsiya-shlyubu'] = {
   ('Закон № 2398-VI про державну реєстрацію актів цивільного стану', 'https://zakon.rada.gov.ua/laws/show/2398-17'),
   ('Міністерство юстиції України', 'https://minjust.gov.ua'),
  ],
- 'internal': [('Як знайти свій ЦНАП і записатися на прийом', '../yak-zapysatysia-do-tsnap/'),
-              ('Як замінити паспорт: причини, документи й куди звертатися', '../yak-zaminyty-pasport/'),
+ 'internal': [('Як замінити паспорт: причини, документи й куди звертатися', '../yak-zaminyty-pasport/'),
               ('Що оформити після народження дитини', '../dokumenty-pislya-narodzhennya/'),
               ('Як отримати повторне свідоцтво про народження', '../povtorne-svidotstvo-narodzhennya/')],
 }

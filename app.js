@@ -191,8 +191,6 @@
         <div><h2 class="h2">Популярні запитання</h2><ul class="qlist">${POPULAR_Q.map(([q, id]) => `<li><a href="i/${id}/">${ic('circle-help')}<span>${esc(q)}</span></a></li>`).join('')}</ul></div>
         <div><h2 class="h2">Найпопулярніші інструкції</h2><ol class="toplist">${pop.map((x, i) => `<li><a href="i/${x.id}/"><span class="rank">${i + 1}</span><span class="tl-main"><b>${esc(x.title)}</b><small>${esc(catById(x.cat).title)} · ${esc(x.time)}</small></span>${ic('chevron-right', 'chev')}</a></li>`).join('')}</ol></div>
       </section>
-      <section class="container home-blog"><div class="h2-row"><h2 class="h2">Калькулятори</h2><a href="calculator/">Усі калькулятори</a></div>
-        <ul class="blog-grid">${[['salary', 'Зарплата', 'Калькулятор зарплати на руки'], ['fop', 'ФОП', 'Калькулятор податків ФОП'], ['car-registration', 'Авто', 'Калькулятор переоформлення авто'], ['child-benefit', 'Сім’я', 'Виплати при народженні дитини'], ['idp-benefit', 'Допомога', 'Калькулятор допомоги ВПО'], ['utilities', 'Комуналка', 'Калькулятор комунальних послуг']].map(([s, c, t]) => `<li><a class="post-card" href="calculator/${s}/"><span class="post-cat">${c}</span><b>${t}</b><small>Порахувати онлайн</small></a></li>`).join('')}</ul></section>
       <section class="container home-blog"><div class="h2-row"><h2 class="h2">З блогу</h2><a href="blog/">Усі статті</a></div>
         <ul class="blog-grid">${BLOG.slice(0, 3).map(b => `<li><a class="post-card" href="blog/${b.slug}/"><span class="post-cat">${esc(b.cat)}</span><b>${esc(b.title)}</b><small>${b.min} хв читання</small></a></li>`).join('')}</ul></section>`;
     bindSearch('#homeSearch');
