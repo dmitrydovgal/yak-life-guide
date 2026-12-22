@@ -13,3 +13,8 @@ wrangler.jsonc
 worker
 .wrangler
 .git
+# Внутрішні звіти й нотатки — не публікувати
+*.md
+*.diff
+strategy_notes
+vitworker-3d

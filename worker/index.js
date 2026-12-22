@@ -8,6 +8,11 @@ const NEW_ORIGIN = 'https://yak-guide.com';
 const MAIN_HOST = new URL(NEW_ORIGIN).hostname;
 const ALIAS_HOSTS = new Set([OLD_HOST, 'www.' + MAIN_HOST]);
 
+// Видалені сторінки, які мали переходи з пошуку → найближча за змістом чинна сторінка.
+const MOVED = new Map([
+  ['/blog/onovlennia-danykh-u-tck', '/i/military-registration/'],
+]);
+
 const redirect = (location) => new Response(null, {
   status: 301,
   headers: { Location: location, 'Cache-Control': 'public, max-age=86400' },
@@ -18,6 +23,9 @@ export default {
     const url = new URL(request.url);
     if (ALIAS_HOSTS.has(url.hostname)) return redirect(NEW_ORIGIN + url.pathname + url.search);
     if (url.hostname === MAIN_HOST && url.protocol === 'http:') return redirect(NEW_ORIGIN + url.pathname + url.search);
+
+    const moved = MOVED.get(url.pathname.replace(/\/(index\.html)?$/, ''));
+    if (moved) return redirect(NEW_ORIGIN + moved + url.search);
 
     const res = await env.ASSETS.fetch(request);
     if (res.status === 307 || res.status === 308) {

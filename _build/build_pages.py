@@ -275,8 +275,10 @@ def service_page(sid):
           {'@context': 'https://schema.org', '@type': 'GovernmentService', 'name': n, 'description': cut(desc_full, 300), 'serviceType': ev['title'],
            'areaServed': {'@type': 'Country', 'name': 'Україна'}, 'inLanguage': 'uk', 'url': url,
            **({'provider': {'@type': 'GovernmentOrganization', 'name': owner}} if owner else {})}]
-    return page(2, SVC_TITLE[sid], SVC_DESC[sid], url, body, ld_script(ld), 'article', 'events')
+    return page(2, SVC_TITLE[sid], SVC_DESC[sid], url, body, ('' if sid in svc_index.INDEXED else svc_index.ROBOTS) + ld_script(ld), 'article', 'events')
 
+import svc_index   # які сторінки /s/ відкриті для індексації
+assert svc_index.INDEXED <= set(svc_url), svc_index.INDEXED - set(svc_url)
 import sections   # розділи «Документи» і «Глосарій» (дані: docs_db.py, glossary.py)
 sections.init(page=page, write=write, e=e, SITE=SITE, crumbs=crumbs, bc_ld=bc_ld, ld_script=ld_script, cut=cut,
               svc_url=svc_url, svc_title=svc_title, REG=REG, FOOT=FOOT, URLS=URLS)
@@ -286,7 +288,8 @@ local_section.init(page=page, write=write, e=e, SITE=SITE, crumbs=crumbs, bc_ld=
 sections._ctx['extra_search'] = local_section.search_entries
 
 for sid in svc_url:
-    write(svc_url[sid] + 'index.html', service_page(sid)); URLS.append(SITE + svc_url[sid])
+    write(svc_url[sid] + 'index.html', service_page(sid))
+    if sid in svc_index.INDEXED: URLS.append(SITE + svc_url[sid])
 write('s/map.json', json.dumps({k: v for k, v in svc_url.items()}, ensure_ascii=False))
 print('journeys:', len(JOURNEYS), '| with questions:', sum(1 for j in JOURNEYS.values() if j['questions']), '| need editorial review:', sum(1 for j in JOURNEYS.values() if j['review']))
 
